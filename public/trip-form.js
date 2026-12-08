@@ -360,17 +360,23 @@ if (tripDialog) {
       const followerOption = document.createElement('div');
       followerOption.className = 'trip-quote-option trip-quote-option-follower';
       const followerLabel = document.createElement('span');
-      followerLabel.textContent = 'Si seguís a @petway.uy · 10% menos';
+      followerLabel.textContent = 'Si seguís a @petway.uy · 10% menos en el servicio';
       const followerValue = document.createElement('strong');
       followerValue.textContent = `$${moneyFormatter.format(followerPrice)} UYU`;
       followerOption.append(followerLabel, followerValue);
       price.append(regularOption, followerOption);
+      if (data.validUntil) {
+        const validity = document.createElement('small');
+        validity.className = 'trip-quote-validity';
+        validity.textContent = `Precio válido hasta el ${new Intl.DateTimeFormat('es-UY', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Montevideo' }).format(new Date(data.validUntil))}. Sujeto a disponibilidad.`;
+        price.append(validity);
+      }
     } else {
       const priceValue = document.createElement('strong');
       priceValue.textContent = 'A confirmar';
       const discountNote = document.createElement('span');
       discountNote.className = 'trip-quote-discount';
-      discountNote.textContent = 'Si seguís a @petway.uy, tenés 10% de descuento sobre el precio que confirmemos.';
+      discountNote.textContent = 'Si seguís a @petway.uy, tenés 10% de descuento en el servicio que confirmemos.';
       price.append(priceValue, discountNote);
     }
     quote.append(price);
@@ -408,6 +414,7 @@ if (tripDialog) {
     includesTitle.textContent = 'Este viaje incluye';
     const includedList = document.createElement('ul');
     const items = [data.roundTrip ? 'Ida y vuelta' : 'Traslado de ida', 'Hasta 2 perros y 2 gatos'];
+    if (data.tollsIncluded) items.push('Peajes del recorrido');
     const extraWaitMinutes = Math.max(0, data.wait.requestedMinutes - includedWaitMinutes);
     if (data.roundTrip) items.push(`60 minutos de espera${extraWaitMinutes ? ` y ${extraWaitMinutes} minutos adicionales` : ''}`);
     for (const item of items) {
@@ -616,13 +623,8 @@ if (tripDialog) {
     const extraWaitMinutes = Number(waitInput.value);
     const waitMinutes = includedWaitMinutes + extraWaitMinutes;
     const invalidWait = roundTrip?.value === 'yes' && (waitInput.value.trim() === '' || !Number.isSafeInteger(extraWaitMinutes) || extraWaitMinutes < 0 || extraWaitMinutes % 30 !== 0 || waitMinutes > Number.MAX_SAFE_INTEGER / 60);
-    const obviousNextDay = roundTrip?.value === 'yes' && selectedDeparture && !invalidWait
-      && selectedDeparture.getHours() * 60 + selectedDeparture.getMinutes() + waitMinutes >= 24 * 60;
-    form.querySelector('#trip-wait-error').textContent = obviousNextDay
-      ? 'La ida y la vuelta deben terminar el mismo día. Elegí una salida más temprana o reducí la espera.'
-      : 'Indicá los minutos extra de a 30, desde 0.';
-    showInputError(waitInput, invalidWait || obviousNextDay);
-    if ((invalidWait || obviousNextDay) && !firstInvalid) firstInvalid = waitInput;
+    showInputError(waitInput, invalidWait);
+    if (invalidWait && !firstInvalid) firstInvalid = waitInput;
     const invalidReturn = roundTrip?.value === 'yes' && returnOther.checked && !returnInput.value.trim();
     showInputError(returnInput, invalidReturn);
     if (invalidReturn && !firstInvalid) firstInvalid = returnInput;
@@ -646,12 +648,13 @@ if (tripDialog) {
       ...(roundTrip.value === 'yes' ? [`Espera: 60 minutos incluidos${extraWaitMinutes ? ` + ${extraWaitMinutes} minutos extra` : ''}`] : []),
       ...(roundTrip.value === 'yes' && returnOther.checked ? [`Destino final de la vuelta: ${returnInput.value.trim()}`] : []),
     ];
-    const updateSummary = (priceUYU, followerPrice) => {
+    const updateSummary = (priceUYU, followerPrice, validUntil) => {
       summary.value = [
         ...messageLines,
         ...(Number.isFinite(priceUYU) ? [
           `Precio regular aproximado: $${moneyFormatter.format(priceUYU)} UYU.`,
-          `Precio aproximado para seguidores de @petway.uy (10% menos): $${moneyFormatter.format(followerPrice)} UYU.`,
+          `Precio aproximado para seguidores de @petway.uy (10% menos en el servicio): $${moneyFormatter.format(followerPrice)} UYU.`,
+          ...(validUntil ? [`Precio válido hasta: ${new Intl.DateTimeFormat('es-UY', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Montevideo' }).format(new Date(validUntil))}.`] : []),
         ] : ['Vi que ofrecen 10% de descuento para seguidores de @petway.uy.']),
         Number.isFinite(priceUYU)
           ? '¿Tienen disponibilidad y me confirman el precio?'
@@ -673,6 +676,7 @@ if (tripDialog) {
     stopEstimate();
     setQuoteActionsPending(true);
     const controller = new AbortController();
+    let correctionRequired = false;
     estimateController = controller;
     activeLoader = showLoader();
     const loader = activeLoader;
@@ -689,8 +693,8 @@ if (tripDialog) {
         returnId: roundTrip.value === 'yes' && returnOther.checked ? returnInput.dataset.placeId : undefined,
       };
       const fingerprint = JSON.stringify(quoteBody);
-      if (lastQuoteSubmission?.fingerprint !== fingerprint) {
-        lastQuoteSubmission = { fingerprint, key: crypto.randomUUID() };
+      if (lastQuoteSubmission?.fingerprint !== fingerprint || Date.now() - lastQuoteSubmission.createdAt >= 86_400_000) {
+        lastQuoteSubmission = { fingerprint, key: crypto.randomUUID(), createdAt: Date.now() };
       }
       const response = await fetch(`${backendApiUrl}/public/quotes`, {
         method: 'POST',
@@ -699,6 +703,7 @@ if (tripDialog) {
         body: JSON.stringify({ ...quoteBody, idempotencyKey: lastQuoteSubmission.key }),
       });
       const quote = await response.json();
+      correctionRequired = Boolean(quote.correction_required);
       if (!response.ok) throw Object.assign(new Error(quote.error || 'No se pudo guardar la cotización.'), {
         status: response.status,
         retryAfter: response.headers.get('Retry-After'),
@@ -707,9 +712,15 @@ if (tripDialog) {
       if (!controller.signal.aborted) {
         const estimate = quote.estimate || { roundTrip: roundTrip.value === 'yes', wait: { requestedMinutes: roundTrip.value === 'yes' ? waitMinutes : 0 }, sale: null };
         estimate.followerPriceUYU = Number(quote.follower_price_uyu);
+        estimate.validUntil = quote.valid_until;
         showFuel(estimate, selectedDeparture);
-        updateSummary(estimate.sale?.priceUYU, estimate.followerPriceUYU);
-        resultTitle.textContent = estimate.sale ? 'Precio y recorrido' : 'Consulta registrada';
+        updateSummary(estimate.sale?.priceUYU, estimate.followerPriceUYU, estimate.sale ? quote.valid_until : null);
+        resultTitle.textContent = correctionRequired ? 'Revisá el horario' : estimate.sale ? 'Precio y recorrido' : 'Consulta registrada';
+        if (correctionRequired) {
+          const note = document.createElement('p');
+          note.textContent = quote.pricing_note;
+          fuelResult.prepend(note);
+        }
       }
     } catch (error) {
       if (!controller.signal.aborted) {
@@ -727,7 +738,7 @@ if (tripDialog) {
       }
     } finally {
       if (estimateController === controller) {
-        setQuoteActionsPending(false);
+        setQuoteActionsPending(false, correctionRequired);
         stopEstimate();
       }
     }

@@ -315,6 +315,7 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
 .trip-quote-option-follower { margin-top: 15px; border-top: 1px solid rgba(255, 255, 255, .35); }
 .trip-quote-option-follower strong { color: #b7f1cc; }
 .trip-quote-discount { display: block; margin-top: 9px; color: #e2f6e9; font-size: 13px; font-weight: 800; line-height: 1.45; }
+.trip-quote-validity { display: block; margin-top: 14px; color: #e2f6e9; font-size: 12px; font-weight: 700; line-height: 1.45; }
 .trip-result-actions .trip-quote-whatsapp { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 15px 22px; background: #1d8d54; color: white; font-weight: 800; box-shadow: 0 8px 20px rgba(29, 141, 84, .23); }
 .trip-result-actions .trip-quote-whatsapp[hidden] { display: none; }
 .trip-result-actions .trip-quote-whatsapp:hover { background: #177546; color: white; }
