@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#e5f6eb" />
-    <meta name="description" content="Traslados de perros y gatos en Montevideo. Contanos el origen, el destino y la fecha; en PetWay confirmamos disponibilidad y precio antes de coordinar el viaje." />
-    <title>Traslados de mascotas en Montevideo | PetWay</title>
+    <meta name="description" content="Cotizá online traslados de perros y gatos dentro de Montevideo y entre Montevideo y el interior de Uruguay. Confirmamos disponibilidad por WhatsApp." />
+    <title>Traslados de mascotas en Montevideo y el interior | PetWay</title>
     <link rel="canonical" href="https://petway.flasap.com.uy/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_UY" />
     <meta property="og:site_name" content="PetWay" />
-    <meta property="og:title" content="Traslados de mascotas en Montevideo | PetWay" />
-    <meta property="og:description" content="Traslados de perros y gatos en Montevideo. Conocé cómo viajan y consultanos por tu recorrido." />
+    <meta property="og:title" content="Traslados de mascotas en Montevideo y el interior | PetWay" />
+    <meta property="og:description" content="Cotizá online viajes para perros y gatos dentro de Montevideo y entre Montevideo y el interior de Uruguay." />
     <meta property="og:url" content="https://petway.flasap.com.uy/" />
     <meta property="og:image" content="https://petway.flasap.com.uy/assets/vehiculo-petway-editado.jpg" />
     <meta property="og:image:width" content="1672" />
@@ -34,10 +34,11 @@
           {
             "@type": "Service",
             "@id": "https://petway.flasap.com.uy/#traslado-mascotas",
-            "name": "Traslados de mascotas en Montevideo",
+            "name": "Traslados de mascotas en Montevideo y al interior",
             "serviceType": "Traslado de perros y gatos",
+            "description": "Viajes dentro de Montevideo y entre Montevideo y destinos del interior de Uruguay.",
             "provider": { "@id": "https://petway.flasap.com.uy/#organizacion" },
-            "areaServed": { "@type": "AdministrativeArea", "name": "Montevideo, Uruguay" },
+            "areaServed": { "@type": "Country", "name": "Uruguay" },
             "url": "https://petway.flasap.com.uy/"
           }
         ]
@@ -52,7 +53,7 @@
     <script src="script.js" defer></script>
     <script src="vendor/flatpickr/flatpickr.min.js" defer></script>
     <script src="vendor/flatpickr/es.js" defer></script>
-    <script src="trip-form.js?v=20261203a" defer></script>
+    <script src="trip-form.js?v=20261208c" defer></script>
     <script src="route-animation.js" defer></script>
   </head>
   <body data-whatsapp-number="__WHATSAPP_NUMBER__" data-enable-map="__ENABLE_MAP__" data-enable-message="__ENABLE_MESSAGE__" data-turnstile-site-key="__TURNSTILE_SITE_KEY__" data-backend-api-url="__BACKEND_API_URL__">
@@ -86,13 +87,13 @@
     <main id="contenido">
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h1 id="hero-title">Traslados de mascotas <span>en Montevideo.</span></h1>
-          <p>Llevamos perros y gatos a la veterinaria o a otro destino dentro de Montevideo. Contanos el origen, el destino y la fecha; confirmamos disponibilidad y precio antes de coordinar el viaje.</p>
+          <h1 id="hero-title">Traslados de mascotas <span>en Montevideo y al interior.</span></h1>
+          <p>Llevamos perros y gatos dentro de Montevideo y entre Montevideo y el interior. Elegí origen, destino, fecha y hora para cotizar el viaje en la web; confirmamos disponibilidad por WhatsApp.</p>
           <button class="button button-large" type="button" data-trip-open>Cotizar viaje</button>
           <div class="hero-facts" aria-label="Datos principales del servicio">
-            <span>Viajes por Montevideo</span>
+            <span>Montevideo e interior</span>
             <span>Hasta 2 perros y 2 gatos</span>
-            <span>Consultanos por el interior</span>
+            <span>Cotización online</span>
           </div>
         </div>
         <div class="hero-art">
@@ -149,10 +150,10 @@
         </div>
         <div class="journey-grid">
           <article class="journey-card journey-primary">
-            <div class="journey-content"><h3>Montevideo</h3><p>Viajes y traslados dentro de Montevideo.</p><button class="text-action" type="button" data-trip-open>Cotizar viaje</button></div>
+            <div class="journey-content"><h3>Montevideo</h3><p>Cotizá traslados dentro de Montevideo.</p><button class="text-action" type="button" data-trip-open>Cotizar viaje</button></div>
           </article>
           <article class="journey-card journey-secondary">
-            <div class="journey-content"><h3>Interior</h3><p>Cotizá viajes entre Montevideo y el interior; confirmamos cada recorrido según la ruta y la disponibilidad.</p><button class="text-action" type="button" data-trip-open>Cotizar viaje</button></div>
+            <div class="journey-content"><h3>Interior</h3><p>Cotizá viajes entre Montevideo y el interior. Si podemos verificar la ruta y sus peajes, verás el precio en la web.</p><button class="text-action" type="button" data-trip-open>Cotizar viaje</button></div>
           </article>
         </div>
       </section>
@@ -181,40 +182,40 @@
           <h2 id="process-title">Así coordinamos <span>tu viaje.</span></h2>
         </div>
         <ol class="steps">
-          <li><span class="step-number">1</span><h3>Enviás tu consulta</h3><p>Completás los datos del viaje y enviás el mensaje por WhatsApp.</p></li>
-          <li><span class="step-number">2</span><h3>Revisamos tu pedido</h3><p>Vemos si podemos hacer el traslado y te confirmamos el precio.</p></li>
-          <li><span class="step-number">3</span><h3>Acordamos cómo seguir</h3><p>Si te sirve, coordinamos los detalles del viaje.</p></li>
+          <li><span class="step-number">1</span><h3>Cotizás en la web</h3><p>Elegís el recorrido y el horario. Te mostramos el precio estimado si podemos calcular la ruta.</p></li>
+          <li><span class="step-number">2</span><h3>Consultás disponibilidad</h3><p>Nos escribís por WhatsApp con la cotización para revisar los detalles del traslado.</p></li>
+          <li><span class="step-number">3</span><h3>Coordinamos el viaje</h3><p>Confirmamos disponibilidad y precio antes de acordar el traslado.</p></li>
         </ol>
-        <p class="draft-note">La consulta no confirma el traslado.</p>
+        <p class="draft-note">Cotizar no reserva el viaje ni confirma disponibilidad.</p>
       </section>
 
       <section class="coverage-section" aria-labelledby="coverage-title">
         <div class="coverage-inner wrap">
-          <h2 id="coverage-title">Nos movemos por Montevideo. <span>¿Necesitás ir al interior?</span></h2>
-          <p>Decinos de dónde salen y a dónde van. Te contamos si podemos hacer ese viaje.</p>
-          <button class="button button-large" type="button" data-whatsapp>Consultar por WhatsApp</button>
+          <h2 id="coverage-title">También viajamos al interior. <span>Cotizá tu recorrido en la web.</span></h2>
+          <p>Entre Montevideo y el interior, de ida o ida y vuelta. Si la ruta requiere revisión, te ayudamos a definir el precio.</p>
+          <button class="button button-large" type="button" data-trip-open>Cotizar viaje</button>
         </div>
       </section>
 
       <section class="section faq wrap" id="preguntas" aria-labelledby="faq-title">
         <div class="section-head centered">
           <h2 id="faq-title">Información <span>general</span></h2>
-          <p>Cómo viajan, cómo pagar y qué necesitás para consultar un traslado.</p>
+          <p>Cómo viajan, cómo cotizar y qué necesitás para coordinar un traslado.</p>
         </div>
         <div class="faq-grid">
-          <details><summary>¿Cómo cotizo un traslado de mascotas en Montevideo?<span class="plus-icon" aria-hidden="true"></span></summary><p>Elegí el origen, el destino, la fecha, la hora y si el viaje es de ida y vuelta. Vas a ver una cotización del recorrido; después podés consultarnos la disponibilidad por WhatsApp. Cotizar no confirma el traslado.</p></details>
+          <details><summary>¿Cómo cotizo un traslado de mascotas?<span class="plus-icon" aria-hidden="true"></span></summary><p>Elegí el origen, el destino, la fecha, la hora y si el viaje es de ida y vuelta. Si podemos calcular la ruta, verás un precio estimado. La cotización es válida por 14 días desde que la hacés. Después consultanos disponibilidad por WhatsApp. Cotizar no reserva el viaje.</p></details>
           <details><summary>¿Cuántas mascotas pueden viajar?<span class="plus-icon" aria-hidden="true"></span></summary><p>Podemos llevar hasta 2 perros y 2 gatos en un mismo viaje. Cuando coordinemos por WhatsApp, contanos cuántos viajan para preparar el espacio de cada uno.</p></details>
-          <details><summary>¿Cómo viajan los perros y los gatos?<span class="plus-icon" aria-hidden="true"></span></summary><p>Los perros viajan seguros dentro de la cúpula cúpula con ventilación. Cada gato viaja en su propio transportín, sujeto con el cinturón de seguridad en el asiento trasero.</p></details>
-          <details><summary>¿A dónde pueden viajar?<span class="plus-icon" aria-hidden="true"></span></summary><p>Hacemos traslados dentro de Montevideo y podés consultarnos por viajes al interior de Uruguay. Pasanos el origen, el destino, la fecha y la hora para confirmar si podemos hacer ese recorrido.</p></details>
+          <details><summary>¿Cómo viajan los perros y los gatos?<span class="plus-icon" aria-hidden="true"></span></summary><p>Los perros viajan seguros dentro de la cúpula con ventilación. Cada gato viaja en su propio transportín, sujeto con el cinturón de seguridad en el asiento trasero.</p></details>
+          <details><summary>¿A dónde pueden viajar?<span class="plus-icon" aria-hidden="true"></span></summary><p>Hacemos traslados dentro de Montevideo y viajes entre Montevideo y el interior de Uruguay. Podés cotizar ambos en la web. Si no podemos verificar la ruta o los peajes, revisamos el precio de forma manual.</p></details>
           <details><summary>¿Qué métodos de pago aceptan?<span class="plus-icon" aria-hidden="true"></span></summary><p>Aceptamos transferencia bancaria y Mercado Pago. Al coordinar el viaje, te indicamos cómo pagar con el medio que elijas.</p></details>
-          <details><summary>¿La cantidad de mascotas cambia el precio?<span class="plus-icon" aria-hidden="true"></span></summary><p>No. Dentro del cupo de hasta 2 perros y 2 gatos, la cantidad no cambia el precio. Contanos los datos del viaje por WhatsApp y te informamos la disponibilidad y el precio antes de coordinarlo.</p></details>
+          <details><summary>¿La cantidad de mascotas cambia el precio?<span class="plus-icon" aria-hidden="true"></span></summary><p>No. Dentro del cupo de hasta 2 perros y 2 gatos, la cantidad no cambia el precio. Cotizá el recorrido en la web y consultanos disponibilidad por WhatsApp.</p></details>
         </div>
       </section>
 
       <section class="contact-section wrap" id="contacto" aria-labelledby="contact-title">
         <div>
-          <h2 id="contact-title">¿Dónde quieres ir con tu peque?</h2>
-          <p>Contanos sobre el viaje y coordinamos.</p>
+          <h2 id="contact-title">¿A dónde viaja tu mascota?</h2>
+          <p>Cotizá un traslado dentro de Montevideo o entre Montevideo y el interior.</p>
           <div class="contact-actions">
             <button class="button button-light" type="button" data-trip-open>Cotizar viaje</button>
             <button class="button button-contact-outline" type="button" data-whatsapp>Consultar por WhatsApp</button>
@@ -225,7 +226,7 @@
     </main>
 
     <footer class="footer wrap">
-      <p><img class="footer-logo" src="assets/petway-horizontal.png" alt="PetWay" width="720" height="186" /><br />Traslados de mascotas · Montevideo, Uruguay</p>
+      <p><img class="footer-logo" src="assets/petway-horizontal.png" alt="PetWay" width="720" height="186" /><br />Traslados de mascotas · Montevideo y viajes al interior</p>
       <nav aria-label="Enlaces del pie"><a href="#inicio">Inicio</a><a href="#viajes">Viajes</a><a href="#preguntas">Preguntas</a><a href="privacidad.html">Privacidad</a></nav>
       <div class="footer-socials" role="group" aria-label="Canales de contacto">
         <a class="footer-social-icon" href="https://www.instagram.com/petway.uy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de PetWay (@petway.uy)" title="@petway.uy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
@@ -309,7 +310,7 @@
           <p data-route-map-note>Google Maps abre el recorrido en otra pestaña.</p>
         </section>
         <div data-trip-message hidden>
-          <p>Revisá los datos y consultá disponibilidad por WhatsApp. El precio final se confirma al coordinar.</p>
+          <p>Revisá los datos y consultá disponibilidad por WhatsApp. La cotización es válida por 14 días; confirmamos los detalles al coordinar.</p>
           <textarea data-trip-summary readonly aria-label="Datos de la consulta"></textarea>
           <p class="trip-copy-status" data-copy-status role="status" aria-live="polite"></p>
         </div>

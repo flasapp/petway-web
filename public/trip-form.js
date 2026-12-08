@@ -368,7 +368,7 @@ if (tripDialog) {
       if (data.validUntil) {
         const validity = document.createElement('small');
         validity.className = 'trip-quote-validity';
-        validity.textContent = `Precio válido hasta el ${new Intl.DateTimeFormat('es-UY', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Montevideo' }).format(new Date(data.validUntil))}. Sujeto a disponibilidad.`;
+        validity.textContent = `La cotización es válida hasta el ${new Intl.DateTimeFormat('es-UY', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Montevideo' }).format(new Date(data.validUntil))}. Sujeta a disponibilidad.`;
         price.append(validity);
       }
     } else {
@@ -654,10 +654,10 @@ if (tripDialog) {
         ...(Number.isFinite(priceUYU) ? [
           `Precio regular aproximado: $${moneyFormatter.format(priceUYU)} UYU.`,
           `Precio aproximado para seguidores de @petway.uy (10% menos en el servicio): $${moneyFormatter.format(followerPrice)} UYU.`,
-          ...(validUntil ? [`Precio válido hasta: ${new Intl.DateTimeFormat('es-UY', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Montevideo' }).format(new Date(validUntil))}.`] : []),
+          ...(validUntil ? [`La cotización es válida hasta el ${new Intl.DateTimeFormat('es-UY', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Montevideo' }).format(new Date(validUntil))}.`] : []),
         ] : ['Vi que ofrecen 10% de descuento para seguidores de @petway.uy.']),
         Number.isFinite(priceUYU)
-          ? '¿Tienen disponibilidad y me confirman el precio?'
+          ? '¿Tienen disponibilidad para este viaje?'
           : '¿Tienen disponibilidad y cuánto cuesta este viaje?',
       ].join('\n');
       whatsappLink.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(summary.value)}`;
