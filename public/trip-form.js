@@ -361,14 +361,14 @@ if (tripDialog) {
       const regularLabel = document.createElement('span');
       regularLabel.textContent = 'Precio regular';
       const regularValue = document.createElement('strong');
-      regularValue.textContent = `$${moneyFormatter.format(basePrice)} UYU`;
+      regularValue.textContent = `UYU ${moneyFormatter.format(basePrice)}`;
       regularOption.append(regularLabel, regularValue);
       const followerOption = document.createElement('div');
       followerOption.className = 'trip-quote-option trip-quote-option-follower';
       const followerLabel = document.createElement('span');
       followerLabel.textContent = 'Si seguís a @petway.uy · 10% menos en el servicio';
       const followerValue = document.createElement('strong');
-      followerValue.textContent = `$${moneyFormatter.format(followerPrice)} UYU`;
+      followerValue.textContent = `UYU ${moneyFormatter.format(followerPrice)}`;
       followerOption.append(followerLabel, followerValue);
       price.append(regularOption, followerOption);
       if (data.validUntil) {
@@ -677,8 +677,8 @@ if (tripDialog) {
       summary.value = [
         ...messageLines,
         ...(Number.isFinite(priceUYU) ? [
-          `Precio regular aproximado: $${moneyFormatter.format(priceUYU)} UYU.`,
-          `Precio aproximado para seguidores de @petway.uy (10% menos en el servicio): $${moneyFormatter.format(followerPrice)} UYU.`,
+          `Precio regular aproximado: UYU ${moneyFormatter.format(priceUYU)}.`,
+          `Precio aproximado para seguidores de @petway.uy (10% menos en el servicio): UYU ${moneyFormatter.format(followerPrice)}.`,
           ...(validUntil ? [`La cotización es válida hasta el ${new Intl.DateTimeFormat('es-UY', { dateStyle: 'short', timeStyle: 'short', timeZone: 'America/Montevideo' }).format(new Date(validUntil))}.`] : []),
         ] : ['Vi que ofrecen 10% de descuento para seguidores de @petway.uy.']),
         Number.isFinite(priceUYU)

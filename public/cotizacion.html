@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="cotizacion.css" />
-  <script src="cotizacion.js?v=20261208b" defer></script>
+  <link rel="stylesheet" href="cotizacion.css?v=20261208c" />
+  <script src="cotizacion.js?v=20261208c" defer></script>
 </head>
 <body data-backend-api-url="__BACKEND_API_URL__" data-turnstile-site-key="__TURNSTILE_SITE_KEY__" data-whatsapp-number="__WHATSAPP_NUMBER__">
   <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -71,11 +71,13 @@
         </div>
 
         <aside class="price-panel" aria-label="Precio de la cotización">
-          <p class="price-caption">Precio estimado del traslado</p>
-          <strong id="price-text" class="price"></strong>
-          <p id="price-note" class="price-note"></p>
-          <div id="follower-offer" class="follower-offer" hidden><span>Si seguís a <a href="https://www.instagram.com/petway.uy/" target="_blank" rel="noopener noreferrer">@petway.uy</a></span><strong id="follower-text"></strong><small>Confirmamos el descuento al coordinar.</small></div>
-          <p class="booking-note">La cotización no reserva el viaje. Confirmamos disponibilidad y precio antes de coordinar.</p>
+          <section class="price-card" aria-label="Precio estimado del viaje">
+            <h3 class="price-caption">Precio estimado del viaje</h3>
+            <div class="price-option"><span id="regular-price-label">Precio regular</span><strong id="price-text" class="price"></strong></div>
+            <div id="follower-offer" class="price-option follower-offer" hidden><span>Si seguís a <a href="https://www.instagram.com/petway.uy/" target="_blank" rel="noopener noreferrer">@petway.uy</a> · 10% menos en el servicio</span><strong id="follower-text"></strong></div>
+            <p id="price-note" class="price-note"></p>
+          </section>
+          <p class="booking-note">La cotización no reserva el viaje. Sujeta a disponibilidad.</p>
           <a id="whatsapp-link" class="button primary whatsapp" target="_blank" rel="noopener noreferrer">Consultar disponibilidad <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </aside>
       </div>

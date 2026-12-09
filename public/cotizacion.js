@@ -19,7 +19,8 @@ const fields = {
   time: document.querySelector('#edit-time'),
   wait: document.querySelector('#edit-wait'),
 };
-const money = new Intl.NumberFormat('es-UY', { style: 'currency', currency: 'UYU', maximumFractionDigits: 0 });
+const money = new Intl.NumberFormat('es-UY', { maximumFractionDigits: 0 });
+const formatMoney = (value) => `UYU ${money.format(value)}`;
 const dateTime = new Intl.DateTimeFormat('es-UY', { timeZone: 'America/Montevideo', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
 const shortDate = new Intl.DateTimeFormat('es-UY', { timeZone: 'America/Montevideo', day: 'numeric', month: 'long', year: 'numeric' });
 let quote = null;
@@ -57,11 +58,13 @@ function render(data) {
   const state = document.querySelector('#quote-state');
   state.textContent = expired ? 'Plazo vencido' : priced ? 'Lista para consultar' : 'Precio a confirmar';
   state.classList.toggle('expired', Boolean(expired));
-  setText('#price-text', priced ? money.format(Number(data.regular_price_uyu)) : 'A confirmar');
-  setText('#price-note', priced ? 'Precio regular en pesos uruguayos.' : 'Revisaremos el recorrido y te confirmaremos el precio al coordinar.');
+  document.querySelector('.price-caption').textContent = priced ? 'Precio estimado del viaje' : 'Precio del viaje';
+  document.querySelector('#regular-price-label').hidden = !priced;
+  setText('#price-text', priced ? formatMoney(Number(data.regular_price_uyu)) : 'A confirmar');
+  setText('#price-note', priced ? 'Confirmamos el precio y el seguimiento de la cuenta al coordinar.' : 'El importe se confirmará de forma manual.');
   const follower = document.querySelector('#follower-offer');
   follower.hidden = !priced || data.follower_price_uyu === null;
-  if (!follower.hidden) setText('#follower-text', money.format(Number(data.follower_price_uyu)));
+  if (!follower.hidden) setText('#follower-text', formatMoney(Number(data.follower_price_uyu)));
   const map = document.querySelector('#map-link');
   map.hidden = !data.map_url;
   if (data.map_url) map.href = data.map_url; else map.removeAttribute('href');
@@ -71,7 +74,7 @@ function render(data) {
     `Destino: ${data.destination_address}`,
     `Salida: ${formattedDate(data.departure_at)}`,
     `Viaje: ${roundTrip ? 'ida y vuelta' : 'solo ida'}`,
-    ...(priced ? [`Precio estimado: ${money.format(Number(data.regular_price_uyu))}`] : []),
+    ...(priced ? [`Precio estimado: ${formatMoney(Number(data.regular_price_uyu))}`] : []),
     `Enlace: ${shareUrl()}`,
   ].join('\n');
   document.querySelector('#whatsapp-link').href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsText)}`;
