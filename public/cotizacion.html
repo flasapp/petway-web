@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es-UY">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#e5f6eb" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Tu cotización | PetWay</title>
+  <link rel="icon" type="image/png" href="assets/petway-favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="cotizacion.css" />
+  <script src="cotizacion.js?v=20261208b" defer></script>
+</head>
+<body data-backend-api-url="__BACKEND_API_URL__" data-turnstile-site-key="__TURNSTILE_SITE_KEY__" data-whatsapp-number="__WHATSAPP_NUMBER__">
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="brand" href="/" aria-label="PetWay · ir al inicio"><img src="assets/petway-horizontal.png" alt="PetWay" width="720" height="186" /></a>
+      <a class="header-link" href="/">Volver al inicio <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></a>
+    </div>
+  </header>
+  <main id="contenido" class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <h1 id="page-title">Tu viaje, <span>en un solo lugar.</span></h1>
+        <p>Ingresá el código que recibiste al cotizar y revisá el recorrido, el precio y los próximos pasos.</p>
+      </div>
+      <form id="lookup-form" class="lookup" autocomplete="off">
+        <label for="quote-code">Código de cotización</label>
+        <div class="lookup-control">
+          <input id="quote-code" name="codigo" type="text" inputmode="text" maxlength="12" placeholder="Ej.: A1B2C3D4E5F6" spellcheck="false" autocapitalize="characters" aria-describedby="lookup-help lookup-status" required />
+          <button class="button primary" type="submit">Ver cotización <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        </div>
+        <small id="lookup-help">Son 12 caracteres entre 0–9 y A–F. Lo encontrás al finalizar la cotización.</small>
+        <p id="lookup-status" class="feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <div id="direct-status" class="direct-status" role="status" aria-live="polite" hidden>
+      <p>Buscando tu cotización…</p>
+    </div>
+
+    <section id="quote-view" class="quote-view" aria-labelledby="quote-title" hidden>
+      <div class="quote-heading">
+        <div>
+          <p class="quote-code-line">Cotización <strong id="display-code"></strong></p>
+          <h2 id="quote-title" tabindex="-1">Tu viaje, en detalle</h2>
+          <p id="validity" class="validity"></p>
+        </div>
+        <div id="quote-state" class="state"></div>
+      </div>
+
+      <div class="quote-layout">
+        <div class="journey">
+          <div class="route">
+            <div class="route-line" aria-hidden="true"><span></span><span></span></div>
+            <div class="route-places">
+              <div><small>Desde</small><strong id="origin-text"></strong></div>
+              <div><small>Hasta</small><strong id="destination-text"></strong></div>
+            </div>
+          </div>
+          <div class="details">
+            <div><span>Salida</span><strong id="date-text"></strong></div>
+            <div><span>Tipo de viaje</span><strong id="type-text"></strong></div>
+            <div id="return-row" hidden><span>Destino final de vuelta</span><strong id="return-text"></strong></div>
+            <div id="wait-row" hidden><span>Espera</span><strong id="wait-text"></strong></div>
+          </div>
+          <a id="map-link" class="map-link" target="_blank" rel="noopener noreferrer" hidden>Ver recorrido en Google Maps <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </div>
+
+        <aside class="price-panel" aria-label="Precio de la cotización">
+          <p class="price-caption">Precio estimado del traslado</p>
+          <strong id="price-text" class="price"></strong>
+          <p id="price-note" class="price-note"></p>
+          <div id="follower-offer" class="follower-offer" hidden><span>Si seguís a <a href="https://www.instagram.com/petway.uy/" target="_blank" rel="noopener noreferrer">@petway.uy</a></span><strong id="follower-text"></strong><small>Confirmamos el descuento al coordinar.</small></div>
+          <p class="booking-note">La cotización no reserva el viaje. Confirmamos disponibilidad y precio antes de coordinar.</p>
+          <a id="whatsapp-link" class="button primary whatsapp" target="_blank" rel="noopener noreferrer">Consultar disponibilidad <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+        </aside>
+      </div>
+
+      <div class="quote-actions">
+        <div><h3>¿Querés enviar o cambiar algo?</h3><p>Quien tenga el enlace puede ver y editar esta cotización.</p></div>
+        <div class="action-buttons">
+          <button id="share-button" class="button secondary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg> Compartir</button>
+          <button id="edit-button" class="button secondary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 4-.8L20 7.2 16.8 4 4.8 16 4 20Zm10.8-14.8 3.2 3.2"/></svg> Editar viaje</button>
+        </div>
+      </div>
+      <p id="action-status" class="feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="edit-section" class="edit-section" aria-labelledby="edit-title" hidden>
+      <div class="edit-heading"><div><h2 id="edit-title" tabindex="-1">Ajustá tu viaje</h2><p>Al guardar recalculamos el precio. Si cambió el recorrido, elegí una dirección de la lista.</p></div><button id="cancel-edit" type="button" class="text-button">Cancelar edición</button></div>
+      <form id="edit-form">
+        <div class="edit-grid">
+          <div class="field place-field"><label for="edit-origin">Dirección de origen</label><input id="edit-origin" type="text" autocomplete="off" required /><div class="suggestions" hidden></div></div>
+          <div class="field place-field"><label for="edit-destination">Dirección de destino</label><input id="edit-destination" type="text" autocomplete="off" required /><div class="suggestions" hidden></div></div>
+          <div class="field"><label for="edit-date">Fecha de salida</label><input id="edit-date" type="date" required /></div>
+          <div class="field"><label for="edit-time">Hora de salida</label><select id="edit-time" required></select></div>
+          <fieldset class="field trip-type"><legend>Tipo de viaje</legend><label><input type="radio" name="round-trip" value="no" checked /> Solo ida</label><label><input type="radio" name="round-trip" value="yes" /> Ida y vuelta</label></fieldset>
+          <div class="field" id="edit-wait-field" hidden><label for="edit-wait">Minutos extra de espera</label><input id="edit-wait" type="number" min="0" max="1380" step="30" value="0" /><small>La primera hora está incluida.</small></div>
+          <div class="field place-field" id="edit-return-field" hidden><label for="edit-return">Destino final de la vuelta</label><input id="edit-return" type="text" autocomplete="off" placeholder="Dejá vacío si volvés al origen" /><div class="suggestions" hidden></div></div>
+        </div>
+        <p id="edit-status" class="feedback" role="status" aria-live="polite"></p>
+        <div class="edit-footer"><button class="button primary" type="submit">Guardar cambios <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
+      </form>
+    </section>
+
+    <div class="closing"><p>¿Todavía no tenés una cotización?</p><a href="/">Cotizá tu viaje en PetWay <span aria-hidden="true">→</span></a></div>
+  </main>
+  <footer class="footer shell"><span>PetWay · Traslados de mascotas</span><a href="privacidad.html">Privacidad</a></footer>
+</body>
+</html>

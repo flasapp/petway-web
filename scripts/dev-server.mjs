@@ -38,7 +38,7 @@ createServer(async (request, response) => {
   }
 
   try {
-    const content = file === resolve(root, 'index.html')
+    const content = (file === resolve(root, 'index.html') || file === resolve(root, 'cotizacion.html'))
       ? (await readFile(file, 'utf8'))
         .replace('__WHATSAPP_NUMBER__', config.whatsappNumber)
         .replace('__ENABLE_MAP__', String(config.enableMap))
@@ -48,7 +48,7 @@ createServer(async (request, response) => {
       : await readFile(file);
     response.writeHead(200, {
       'Content-Type': mimeTypes[extname(file)] || 'application/octet-stream',
-      'Cache-Control': file === resolve(root, 'index.html') || file === resolve(root, 'styles.css') ? 'no-store'
+      'Cache-Control': extname(file) === '.html' || extname(file) === '.css' ? 'no-store'
         : /-[a-f0-9]{8}\.webp$/.test(file) ? 'public, max-age=31536000, immutable'
           : 'public, max-age=3600',
     });

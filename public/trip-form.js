@@ -15,13 +15,18 @@ if (tripDialog) {
   const returnOther = form.querySelector('#trip-return-other');
   const returnField = form.querySelector('[data-return-field]');
   const returnInput = form.querySelector('#trip-return');
+  const emailOptIn = form.querySelector('#trip-email-opt-in');
+  const emailField = form.querySelector('[data-email-field]');
+  const emailInput = form.querySelector('#trip-email');
   const result = tripDialog.querySelector('[data-trip-result]');
   const resultTitle = tripDialog.querySelector('[data-trip-result-title]');
+  const emailResult = tripDialog.querySelector('[data-email-result]');
   const messagePreview = tripDialog.querySelector('[data-trip-message]');
   const summary = tripDialog.querySelector('[data-trip-summary]');
   const copyStatus = tripDialog.querySelector('[data-copy-status]');
   const copyButton = tripDialog.querySelector('[data-trip-copy]');
   const whatsappLink = tripDialog.querySelector('[data-trip-whatsapp]');
+  const quoteViewLink = tripDialog.querySelector('[data-quote-view]');
   const fuelResult = tripDialog.querySelector('[data-fuel-result]');
   const routeMap = tripDialog.querySelector('[data-route-map]');
   const routeMapLink = routeMap.querySelector('[data-route-map-link]');
@@ -238,6 +243,7 @@ if (tripDialog) {
   function setQuoteActionsPending(pending, blocked = false) {
     copyButton.hidden = pending || blocked || !enableMessage;
     whatsappLink.hidden = pending || blocked;
+    quoteViewLink.hidden = pending || blocked || !quoteViewLink.href;
   }
 
   function setResultHeading(showingResult) {
@@ -466,7 +472,7 @@ if (tripDialog) {
     departurePicker.close();
     roundTripError.hidden = true;
     roundTripChoices.forEach((choice) => choice.removeAttribute('aria-invalid'));
-    [origin, destination, departure, waitInput, returnInput].forEach((input) => showInputError(input, false));
+    [origin, destination, departure, waitInput, returnInput, emailInput].forEach((input) => showInputError(input, false));
     form.querySelectorAll('[data-place-input]').forEach((input) => {
       delete input.dataset.placeId;
       input.nextElementSibling.hidden = true;
@@ -478,6 +484,11 @@ if (tripDialog) {
     returnField.hidden = true;
     returnOther.checked = false;
     returnInput.required = false;
+    emailField.hidden = true;
+    emailInput.required = false;
+    emailResult.hidden = true;
+    emailResult.textContent = '';
+    emailResult.classList.remove('is-error');
     form.hidden = false;
     result.hidden = true;
     setResultHeading(false);
@@ -602,6 +613,16 @@ if (tripDialog) {
     showInputError(returnInput, false);
   });
 
+  emailOptIn.addEventListener('change', () => {
+    emailField.hidden = !emailOptIn.checked;
+    emailInput.required = emailOptIn.checked;
+    if (!emailOptIn.checked) {
+      emailInput.value = '';
+      showInputError(emailInput, false);
+    } else emailInput.focus();
+  });
+  emailInput.addEventListener('input', () => showInputError(emailInput, false));
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const roundTrip = roundTripChoices.find((choice) => choice.checked);
@@ -628,6 +649,10 @@ if (tripDialog) {
     const invalidReturn = roundTrip?.value === 'yes' && returnOther.checked && !returnInput.value.trim();
     showInputError(returnInput, invalidReturn);
     if (invalidReturn && !firstInvalid) firstInvalid = returnInput;
+    const requestedEmail = emailInput.value.trim();
+    const invalidEmail = emailOptIn.checked && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(requestedEmail) || !emailInput.checkValidity());
+    showInputError(emailInput, invalidEmail);
+    if (invalidEmail && !firstInvalid) firstInvalid = emailInput;
     if (firstInvalid) {
       firstInvalid.focus();
       return;
@@ -691,6 +716,7 @@ if (tripDialog) {
         roundTrip: roundTrip.value === 'yes',
         waitMinutes: roundTrip.value === 'yes' ? waitMinutes : 0,
         returnId: roundTrip.value === 'yes' && returnOther.checked ? returnInput.dataset.placeId : undefined,
+        quoteEmail: emailOptIn.checked ? requestedEmail : undefined,
       };
       const fingerprint = JSON.stringify(quoteBody);
       if (lastQuoteSubmission?.fingerprint !== fingerprint || Date.now() - lastQuoteSubmission.createdAt >= 86_400_000) {
@@ -708,6 +734,12 @@ if (tripDialog) {
         status: response.status,
         retryAfter: response.headers.get('Retry-After'),
       });
+      emailResult.hidden = !emailOptIn.checked;
+      emailResult.classList.toggle('is-error', emailOptIn.checked && !quote.email_sent);
+      emailResult.textContent = !emailOptIn.checked ? '' : quote.email_sent
+        ? `Te enviamos la cotización a ${requestedEmail}.`
+        : 'La cotización quedó creada, pero no pudimos enviar el mail. Podés abrirla desde el enlace de abajo.';
+      quoteViewLink.href = `cotizacion.html?codigo=${encodeURIComponent(quote.code)}`;
       await loader.finish(controller.signal);
       if (!controller.signal.aborted) {
         const estimate = quote.estimate || { roundTrip: roundTrip.value === 'yes', wait: { requestedMinutes: roundTrip.value === 'yes' ? waitMinutes : 0 }, sale: null };

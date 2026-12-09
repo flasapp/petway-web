@@ -27,7 +27,11 @@ Con GitHub conectado mediante la integración de Dokploy, los pushes a la rama c
 
 El navegador llama directamente a `GET /api/v1/public/places` y `POST /api/v1/public/quotes` del backend. Antes, Turnstile invisible obtiene una sesión mediante `POST /api/v1/public/verify-human`. El backend valida la sesión, limita las solicitudes, registra cada cotización y calcula el precio. La landing solo muestra el resultado y prepara la consulta por WhatsApp. Si falla Google, la cotización se guarda como pendiente; si falla la verificación, no se registra y queda disponible WhatsApp.
 
+`/cotizacion.html` permite consultar una cotización web por su código de 12 caracteres, compartir el enlace y editar el recorrido y horario sin salir de la página. La consulta pública devuelve solo direcciones, fecha, tipo de viaje y precios para el cliente; no entrega costos, tarifas internas ni márgenes. La edición requiere la sesión Turnstile, recalcula el precio y conserva el código. Una cotización asociada a un traslado o vencida ya no se puede editar. Quien conozca el código puede ver y editar una cotización vigente; no se incluyen datos de contacto en la respuesta pública.
+
 Las claves privadas, tarifas, límite mensual de Google y polígono de Montevideo viven en `apps/petway-backend`. La landing muestra los precios regular y de seguidores devueltos por la API.
+
+El formulario ofrece una casilla opcional «Quiero recibir la cotización por mail». Al marcarla exige una dirección válida, crea o reutiliza un cliente con ese correo antes de guardar la cotización, la asocia al cliente y muestra si el backend pudo entregar la copia al servidor SMTP. La cotización queda creada aunque el correo falle. La dirección se guarda en el cliente asociado y la cotización registra si se pidió el envío.
 
 `ENABLE_MESSAGE=true` muestra la vista previa y «Copiar consulta». `ENABLE_MAP=true` muestra un enlace al recorrido completo en Google Maps si la API está configurada para devolverlo. Para activarlo, habilitar también `ENABLE_MAP=true` en la API. El enlace no contiene la clave de Google. Las variables se leen al arrancar cada servidor.
 

@@ -53,7 +53,7 @@
     <script src="script.js" defer></script>
     <script src="vendor/flatpickr/flatpickr.min.js" defer></script>
     <script src="vendor/flatpickr/es.js" defer></script>
-    <script src="trip-form.js?v=20261208c" defer></script>
+    <script src="trip-form.js?v=20261208e" defer></script>
     <script src="route-animation.js" defer></script>
   </head>
   <body data-whatsapp-number="__WHATSAPP_NUMBER__" data-enable-map="__ENABLE_MAP__" data-enable-message="__ENABLE_MESSAGE__" data-turnstile-site-key="__TURNSTILE_SITE_KEY__" data-backend-api-url="__BACKEND_API_URL__">
@@ -68,6 +68,7 @@
           <a href="#cuidado">Nuestro cuidado</a>
           <a href="#proceso">Cómo funciona</a>
           <a href="#preguntas">Preguntas</a>
+          <a href="cotizacion.html">Ver mi cotización</a>
         </nav>
         <button class="button button-small desktop-contact" type="button" data-whatsapp>Consultar por WhatsApp</button>
         <details class="mobile-menu">
@@ -77,6 +78,7 @@
             <a href="#cuidado">Nuestro cuidado</a>
             <a href="#proceso">Cómo funciona</a>
             <a href="#preguntas">Preguntas</a>
+            <a href="cotizacion.html">Ver mi cotización</a>
             <a href="#contacto">Contacto</a>
             <button type="button" data-whatsapp>Consultar por WhatsApp</button>
           </nav>
@@ -296,6 +298,14 @@
           <strong>10% de descuento para seguidores de PetWay</strong>
           <p>Seguinos en <a href="https://www.instagram.com/petway.uy/" target="_blank" rel="noopener noreferrer">@petway.uy en Instagram</a>. Vas a ver el precio regular y el precio para seguidores en tu cotización. Confirmamos el descuento al coordinar por WhatsApp.</p>
         </div>
+        <div class="trip-email-option">
+          <label class="trip-check" for="trip-email-opt-in"><input id="trip-email-opt-in" type="checkbox" /> Quiero recibir la cotización por mail</label>
+          <div class="trip-field" data-email-field hidden>
+            <label for="trip-email">Tu mail</label>
+            <input id="trip-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="nombre@ejemplo.com" aria-describedby="trip-email-error" />
+            <small class="trip-error" id="trip-email-error" hidden>Ingresá un mail válido para recibir la cotización.</small>
+          </div>
+        </div>
         <div class="trip-form-footer">
           <button class="button" type="submit">Cotizar viaje</button>
         </div>
@@ -303,6 +313,7 @@
 
       <div class="trip-result" data-trip-result hidden>
         <h3 tabindex="-1" data-trip-result-title>Precio y recorrido</h3>
+        <p class="trip-email-result" data-email-result role="status" aria-live="polite" hidden></p>
         <div class="trip-fuel-result" data-fuel-result role="status" aria-live="polite"></div>
         <section class="trip-route-map" data-route-map hidden aria-label="Enlace al mapa del recorrido">
           <h4>Tu ruta en Google Maps</h4>
@@ -315,7 +326,8 @@
           <p class="trip-copy-status" data-copy-status role="status" aria-live="polite"></p>
         </div>
         <div class="trip-result-actions">
-          <button class="button button-light" type="button" data-trip-edit>Editar cotización</button>
+          <button class="button button-light" type="button" data-trip-edit>Cambiar datos y volver a cotizar</button>
+          <a class="button button-light" data-quote-view hidden>Ver cotización completa</a>
           <button class="button" type="button" data-trip-copy>Copiar consulta</button>
           <a class="button trip-quote-whatsapp" data-trip-whatsapp href="#" target="_blank" rel="noopener noreferrer">
             <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0 11.9 11.9 0 0 0 1.8 17.9L0 24l6.3-1.7A12 12 0 0 0 12 23.8h.1A11.9 11.9 0 0 0 24 11.9a11.8 11.8 0 0 0-3.5-8.4ZM12.1 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4A9.9 9.9 0 1 1 12.1 21.8Zm5.5-7.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5L9.5 7c-.2-.5-.4-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.7 1.1 2.9.1.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3Z"/></svg>

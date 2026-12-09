@@ -242,14 +242,14 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
 .trip-form { padding: 29px 38px 34px; }
 .trip-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 21px; }
 .trip-field label, .trip-field legend { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 800; }
-.trip-field > input:is([type="text"], [type="number"], [type="tel"]), .trip-date-field #trip-departure { width: 100%; min-height: 49px; padding: 11px 14px; border: 1px solid #a9c7b5; border-radius: 12px; background: #fff; color: var(--ink); font: 600 15px/1.3 var(--body); }
-.trip-field > input:is([type="text"], [type="number"], [type="tel"])::placeholder, .trip-date-field #trip-departure::placeholder { color: #5d7468; opacity: 1; }
+.trip-field > input:is([type="text"], [type="number"], [type="tel"], [type="email"]), .trip-date-field #trip-departure { width: 100%; min-height: 49px; padding: 11px 14px; border: 1px solid #a9c7b5; border-radius: 12px; background: #fff; color: var(--ink); font: 600 15px/1.3 var(--body); }
+.trip-field > input:is([type="text"], [type="number"], [type="tel"], [type="email"])::placeholder, .trip-date-field #trip-departure::placeholder { color: #5d7468; opacity: 1; }
 .trip-date-field:has(.flatpickr-calendar.open) { z-index: 11; }
 .trip-date-field .flatpickr-wrapper { display: block; width: 100%; }
 .trip-date-field #trip-departure { padding-right: 44px; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2327664b' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M7 3v4m10-4v4M3 10h18'/%3E%3C/svg%3E"); background-position: right 14px center; background-repeat: no-repeat; background-size: 20px 20px; }
 .trip-date-field #trip-departure:hover { border-color: var(--action); background-color: #f8fcf9; }
 .trip-field input[aria-invalid="true"] { border-color: #9b352d; }
-.trip-field > input:is([type="text"], [type="number"], [type="tel"]):focus-visible, .trip-date-field #trip-departure:focus-visible, .trip-result textarea:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; border-color: var(--action); }
+.trip-field > input:is([type="text"], [type="number"], [type="tel"], [type="email"]):focus-visible, .trip-date-field #trip-departure:focus-visible, .trip-result textarea:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; border-color: var(--action); }
 .trip-field small { display: block; margin-top: 6px; color: #456455; font-size: 12px; font-weight: 700; }
 .trip-field .trip-error { color: #9b352d; }
 .trip-dialog .flatpickr-calendar { width: 100%; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); color: var(--ink); font: 600 14px/1.4 var(--body); box-shadow: 0 16px 35px rgba(36,58,49,.18); }
@@ -304,6 +304,12 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
 .trip-suggestions button:hover, .trip-suggestions button:focus-visible { background: var(--mist); }
 .trip-google-attribution { display: block; width: 120px; max-width: 100%; margin: 7px 8px 2px auto; }
 .trip-check { display: flex !important; align-items: center; gap: 9px; cursor: pointer; }
+.trip-email-option { margin-top: 24px; }
+.trip-email-option > .trip-check { width: fit-content; margin: 0; font-size: 15px; font-weight: 800; }
+.trip-email-option > .trip-check input { width: 19px; height: 19px; margin: 0; accent-color: var(--action); flex: none; }
+.trip-email-option > .trip-field { max-width: 420px; margin-top: 17px; }
+.trip-email-result { padding: 11px 14px; border-radius: 11px; background: var(--mist); color: var(--action); font-size: 13px !important; font-weight: 800; }
+.trip-email-result.is-error { background: #fff0e9; color: #8d3b29; }
 .trip-fuel-result { margin: 15px 0 22px; font-size: 14px; }
 .trip-quote { display: grid; gap: 22px; }
 .trip-quote-price { padding: 24px 27px; border-radius: 16px; background: var(--action); color: white; box-shadow: 0 14px 30px rgba(20, 74, 49, .17); }
