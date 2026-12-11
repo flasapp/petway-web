@@ -49,6 +49,14 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -.02
 h1 { max-width: 720px; margin-bottom: 23px; font-size: clamp(56px, 5.5vw, 84px); }
 h1 span, h2 span { color: var(--action); }
 .hero-copy > p { max-width: 480px; margin-bottom: 30px; font-size: 19px; line-height: 1.52; }
+.hero-step-summary.is-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.hero-steps { max-width: 500px; margin-bottom: 30px; }
+.hero-steps[hidden] { display: none; }
+.hero-step-text { display: grid; align-items: center; min-height: 68px; margin: 0; overflow: hidden; color: #52675c; font-family: var(--body); font-size: 19px; font-weight: 500; letter-spacing: .07em; line-height: 1.4; text-transform: uppercase; }
+.hero-step-item { grid-area: 1 / 1; display: flex; align-items: center; gap: 12px; opacity: 1; transform: translateY(0); transition: transform .52s cubic-bezier(.16,1,.3,1) .3s, opacity .5s ease .3s; }
+.hero-step-item.is-entering { opacity: 0; transform: translateY(-20px); }
+.hero-step-item.is-leaving { opacity: 0; transform: translateY(20px); transition: transform .24s ease-in, opacity .14s ease-in .06s; }
+.hero-step-number { flex: 0 0 auto; display: grid; place-items: center; min-width: 42px; height: 34px; padding-inline: 6px; border-radius: 9px; background: #c9ead6; color: var(--action); font-variant-numeric: tabular-nums; }
 .hero-facts { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 33px; }
 .hero-facts span { padding: 7px 12px; border-radius: 30px; background: rgba(255,255,255,.73); font-size: 12px; font-weight: 800; }
 .hero-art { align-self: stretch; position: relative; min-height: 600px; }
@@ -405,6 +413,7 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
   .hero-copy { padding: 42px 27px 0; }
   h1 { max-width: 550px; font-size: clamp(46px, 10vw, 68px); }
   .hero-copy > p { font-size: 17px; }
+  .hero-step-text { font-size: 18px; }
   .hero-facts { margin-top: 27px; }
   .hero-art { min-height: 410px; }
   .hero-art-spot { width: 94%; height: 370px; left: 3%; bottom: -40px; }
@@ -431,6 +440,8 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
   h1 { font-size: clamp(44px, 11vw, 56px); }
   .hero-copy { padding: 38px 22px 0; }
   .hero-copy > p { margin-bottom: 23px; }
+  .hero-steps { margin-bottom: 23px; }
+  .hero-step-text { min-height: 68px; font-size: 17px; }
   .hero .button { width: 100%; }
   .hero-facts span { font-size: 11px; }
   .hero-art { min-height: 350px; }
@@ -490,6 +501,9 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hero-step-item { transition-duration: .24s, .2s; transition-delay: .18s, .18s; }
+  .hero-step-item.is-entering { transform: translateY(-8px); }
+  .hero-step-item.is-leaving { transform: translateY(8px); transition: transform .16s ease-in, opacity .12s ease-in .04s; }
   .trip-dialog[open]::backdrop, .trip-dialog.is-closing::backdrop { animation-duration: .15s; }
   html { scroll-behavior: auto; }
   .button { transition: none; }

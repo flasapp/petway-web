@@ -190,3 +190,64 @@ if (!faqReducedMotion.matches) startSectionMotion();
 faqReducedMotion.addEventListener('change', () => {
   if (!faqReducedMotion.matches) startSectionMotion();
 });
+
+const heroSteps = document.querySelector('[data-hero-steps]');
+if (heroSteps) {
+  const summary = document.querySelector('[data-hero-step-summary]');
+  const text = heroSteps.querySelector('[data-hero-step-text]');
+  const steps = [
+    '¿Desde dónde?',
+    '¿Hacia dónde?',
+    '¿Cuándo?',
+    'Cotizá',
+    'Coordiná',
+  ];
+  let activeStep = 0;
+  let timer = 0;
+  let visible = false;
+
+  function scheduleNext() {
+    window.clearTimeout(timer);
+    if (!visible || document.hidden) return;
+    timer = window.setTimeout(() => {
+      showStep((activeStep + 1) % steps.length);
+      scheduleNext();
+    }, 2000);
+  }
+
+  function showStep(index) {
+    activeStep = index;
+    const previous = text.lastElementChild;
+    const next = document.createElement('span');
+    const number = document.createElement('span');
+    const label = document.createElement('span');
+    next.className = 'hero-step-item is-entering';
+    number.className = 'hero-step-number';
+    number.textContent = String(index + 1).padStart(2, '0');
+    label.className = 'hero-step-label';
+    label.textContent = steps[index];
+    next.append(number, label);
+
+    [...text.children].forEach((child) => {
+      if (child !== previous) child.remove();
+    });
+    previous.classList.add('is-leaving');
+    text.append(next);
+    next.getBoundingClientRect();
+    window.requestAnimationFrame(() => next.classList.remove('is-entering'));
+    window.setTimeout(() => previous.remove(), 500);
+  }
+
+  summary.classList.add('is-visually-hidden');
+  heroSteps.hidden = false;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      scheduleNext();
+    }, { threshold: .2 }).observe(heroSteps);
+  } else {
+    visible = true;
+    scheduleNext();
+  }
+  document.addEventListener('visibilitychange', scheduleNext);
+}

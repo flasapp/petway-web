@@ -49,8 +49,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="vendor/flatpickr/flatpickr.min.css" />
-    <link rel="stylesheet" href="styles.css?v=20261202a" />
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261211h" />
+    <script src="script.js?v=20261211g" defer></script>
     <script src="vendor/flatpickr/flatpickr.min.js" defer></script>
     <script src="vendor/flatpickr/es.js" defer></script>
     <script src="trip-form.js?v=20261208f" defer></script>
@@ -90,7 +90,10 @@
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
           <h1 id="hero-title">Traslados de mascotas <span>en Montevideo y al interior.</span></h1>
-          <p>Llevamos perros y gatos dentro de Montevideo y entre Montevideo y el interior. Elegí origen, destino, fecha y hora para cotizar el viaje en la web; confirmamos disponibilidad por WhatsApp.</p>
+          <p class="hero-step-summary" data-hero-step-summary>Llevamos perros y gatos dentro de Montevideo y entre Montevideo y el interior. Indicá desde dónde salís, hacia dónde vas y cuándo; cotizá el viaje en la web y coordiná por WhatsApp.</p>
+          <div class="hero-steps" data-hero-steps hidden>
+            <p class="hero-step-text" data-hero-step-text aria-hidden="true"><span class="hero-step-item"><span class="hero-step-number">01</span><span class="hero-step-label">¿Desde dónde?</span></span></p>
+          </div>
           <button class="button button-large" type="button" data-trip-open>Cotizar viaje</button>
           <div class="hero-facts" aria-label="Datos principales del servicio">
             <span>Montevideo e interior</span>
