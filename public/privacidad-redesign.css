@@ -1,0 +1,30 @@
+body { background: #f8faf6; color: #173b2a; }
+.privacy-header { background: #9ce6bd; }
+.privacy-header-inner, .privacy-footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; width: min(100% - 10vw, 1320px); margin: auto; }
+.privacy-header-inner { min-height: 112px; }
+.privacy-header img { display: block; width: clamp(190px, 20vw, 275px); height: auto; }
+.privacy-back { padding: 11px 18px; border: 2px solid #173b2a; border-radius: 17px; color: #173b2a; font-size: 16px; font-weight: 800; text-decoration: none; }
+.privacy-back:hover { background: rgba(255,255,255,.36); text-decoration: none; }
+.privacy-page { width: min(100% - 10vw, 920px); margin: 0 auto; padding: 95px 0 140px; }
+.privacy-page h1 { margin: 0 0 12px; color: #173b2a; font-size: clamp(54px, 6vw, 80px); line-height: 1.05; }
+.privacy-intro { max-width: 620px; margin: 0 0 70px !important; font-size: 22px; font-weight: 700; line-height: 1.4; }
+.privacy-page h2 { margin: 60px 0 18px; color: #173b2a; font-size: clamp(31px, 3vw, 39px); }
+.privacy-page p { max-width: 780px; margin: 0 0 20px; font-size: 18px; line-height: 1.7; }
+.privacy-page a { color: #27664b; }
+.privacy-footer { padding: 45px 0; border-top: 1px solid #c8dfd0; }
+.privacy-footer img { width: 165px; height: auto; }
+.privacy-footer a { color: #173b2a; font-size: 15px; font-weight: 800; text-decoration: none; }
+.privacy-footer a:hover { text-decoration: underline; }
+@media (max-width: 620px) {
+  .privacy-header-inner, .privacy-footer-inner { width: min(100% - 44px, 480px); }
+  .privacy-header-inner { min-height: 86px; }
+  .privacy-header img { width: 150px; }
+  .privacy-back { padding: 8px 10px; border-radius: 13px; font-size: 13px; }
+  .privacy-page { width: min(100% - 44px, 480px); padding: 65px 0 95px; }
+  .privacy-page h1 { font-size: 52px; }
+  .privacy-intro { margin-bottom: 50px !important; font-size: 18px; }
+  .privacy-page h2 { margin-top: 48px; font-size: 30px; }
+  .privacy-page p { font-size: 16px; line-height: 1.65; }
+  .privacy-footer { padding: 32px 0; }
+  .privacy-footer img { width: 135px; }
+}

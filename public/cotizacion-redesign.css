@@ -1,0 +1,110 @@
+:root {
+  --paper: #f8faf6;
+  --ink: #173b2a;
+  --green: #27664b;
+  --mint: #9ce6bd;
+  --mist: #e6f6ec;
+  --line: #c8dfd0;
+}
+
+html { scroll-behavior: smooth; }
+body { position: relative; min-height: 100vh; background: var(--paper); color: var(--ink); }
+body::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 520px; background: var(--mint); }
+.shell { width: min(calc(100% - 10vw), 1320px); }
+.header { border: 0; background: var(--mint); }
+.header-inner { min-height: 112px; }
+.brand img { width: clamp(190px, 20vw, 275px); }
+.header-link {
+  gap: 12px;
+  min-height: 51px;
+  padding: 10px 18px;
+  border: 2px solid var(--ink);
+  border-radius: 17px;
+  color: var(--ink);
+  font-size: 16px;
+  text-decoration: none;
+}
+.header-link:hover { background: rgba(255,255,255,.36); text-decoration: none; }
+.header-link svg { width: 20px; height: 20px; }
+
+.intro {
+  grid-template-columns: minmax(0, 1.25fr) minmax(390px, .85fr);
+  gap: 80px;
+  min-height: 430px;
+  padding: 70px 0 100px;
+}
+.intro h1 {
+  max-width: 780px;
+  color: var(--ink);
+  font-size: clamp(60px, 5.4vw, 82px);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+}
+.intro h1 span { display: block; color: var(--ink); }
+.intro-copy p { max-width: 510px; margin-top: 25px; color: var(--ink); font-size: 21px; font-weight: 700; line-height: 1.42; }
+.lookup { padding: 30px; border: 1px solid rgba(23,59,42,.12); border-radius: 25px; box-shadow: 0 22px 45px rgba(23,59,42,.12); }
+.lookup label { margin-bottom: 12px; font-size: 15px; }
+.lookup-control { gap: 10px; }
+.lookup input { min-height: 56px; border-color: var(--line); border-radius: 13px; font-size: 17px; }
+.lookup .button { min-height: 56px; padding-inline: 20px; border-radius: 13px; font-size: 16px; }
+.lookup small { margin-top: 13px; font-size: 13px; line-height: 1.4; }
+.lookup .feedback { margin-bottom: 0; }
+.closing { padding: 65px 0 90px; }
+.closing p { font-size: 16px; }
+.closing a { font-size: 18px; }
+
+.quote-view { padding: 65px 0 50px; }
+.quote-heading { margin-bottom: 35px; }
+.quote-heading h2, .edit-heading h2 { font-size: clamp(35px, 3.2vw, 48px); }
+.quote-layout { border-radius: 25px; overflow: hidden; }
+.journey { padding: 38px 42px; background: white; }
+.price-panel { padding: 32px; background: var(--mist); }
+.price-card { border-radius: 20px; }
+.quote-actions { margin-top: 35px; padding-top: 30px; border-top: 1px solid var(--line); }
+.quote-actions h3 { font-family: var(--display); font-size: 27px; }
+.edit-section { margin: 45px 0 75px; padding: 38px; border-radius: 25px; }
+.field input, .field select { min-height: 53px; }
+.edit-footer .button { min-height: 54px; }
+
+.footer { align-items: end; margin-top: 5px; padding: 35px 0 45px; border-top: 1px solid var(--line); color: var(--ink); }
+.footer span { display: grid; gap: 8px; }
+.footer img { display: block; width: 150px; height: auto; }
+.footer a { font-size: 14px; font-weight: 800; }
+
+@media (max-width: 800px) {
+  body::before { height: 650px; }
+  .shell { width: min(calc(100% - 44px), 660px); }
+  .header-inner { min-height: 90px; }
+  .brand img { width: 175px; }
+  .header-link { min-height: 45px; padding: 8px 11px; border-radius: 13px; font-size: 13px; }
+  .intro { grid-template-columns: 1fr; gap: 35px; min-height: 0; padding: 60px 0 90px; }
+  .intro h1 { max-width: 600px; font-size: clamp(49px, 8vw, 66px); }
+  .intro-copy p { max-width: 490px; font-size: 18px; }
+  .lookup { padding: 25px; }
+  .quote-view { padding-top: 42px; }
+  .journey { padding: 28px; }
+  .price-panel { padding: 25px; }
+  .edit-section { padding: 27px; }
+}
+
+@media (max-width: 540px) {
+  body::before { height: 605px; }
+  .header-inner { min-height: 80px; }
+  .brand img { width: 145px; }
+  .header-link { gap: 4px; padding: 7px 8px; font-size: 12px; }
+  .header-link svg { width: 15px; height: 15px; }
+  .intro { gap: 30px; padding: 50px 0 75px; }
+  .intro h1 { font-size: clamp(43px, 10.4vw, 55px); }
+  .intro-copy p { margin-top: 20px; font-size: 17px; }
+  .lookup { padding: 22px; border-radius: 20px; }
+  .lookup-control { flex-direction: column; }
+  .lookup .button { width: 100%; }
+  .closing { padding: 55px 0 70px; }
+  .quote-heading h2, .edit-heading h2 { font-size: 33px; }
+  .journey { padding: 24px 20px; }
+  .price-panel { padding: 18px; }
+  .edit-section { padding: 23px 18px; }
+  .footer { gap: 22px; padding-block: 28px 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

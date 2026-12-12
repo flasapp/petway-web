@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#e5f6eb" />
+    <meta name="theme-color" content="#9ce6bd" />
     <meta name="description" content="Cotizá online traslados de perros y gatos dentro de Montevideo y entre Montevideo y el interior de Uruguay. Confirmamos disponibilidad por WhatsApp." />
     <title>Traslados de mascotas en Montevideo y el interior | PetWay</title>
     <link rel="canonical" href="https://petway.flasap.com.uy/" />
@@ -49,17 +49,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="vendor/flatpickr/flatpickr.min.css" />
-    <link rel="stylesheet" href="styles.css?v=20261211h" />
-    <script src="script.js?v=20261211g" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261212a" />
+    <link rel="stylesheet" href="redesign.css?v=20261212a" />
+    <script src="script.js?v=20261212a" defer></script>
     <script src="vendor/flatpickr/flatpickr.min.js" defer></script>
     <script src="vendor/flatpickr/es.js" defer></script>
     <script src="trip-form.js?v=20261208f" defer></script>
-    <script src="route-animation.js" defer></script>
   </head>
   <body data-whatsapp-number="__WHATSAPP_NUMBER__" data-enable-map="__ENABLE_MAP__" data-enable-message="__ENABLE_MESSAGE__" data-turnstile-site-key="__TURNSTILE_SITE_KEY__" data-backend-api-url="__BACKEND_API_URL__">
     <a class="skip-link" href="#contenido">Ir al contenido</a>
     <header class="site-header" id="inicio">
-      <div class="header-inner wrap">
+      <div class="site-header-inner">
         <a class="brand" href="#inicio" aria-label="PetWay · volver al inicio">
           <img class="brand-logo" src="assets/petway-horizontal.png" alt="PetWay" width="720" height="186" />
         </a>
@@ -68,175 +68,146 @@
           <a href="#cuidado">Nuestro cuidado</a>
           <a href="#proceso">Cómo funciona</a>
           <a href="#preguntas">Preguntas</a>
-          <a href="cotizacion.html">Ver mi cotización</a>
         </nav>
-        <button class="button button-small desktop-contact" type="button" data-whatsapp>Consultar por WhatsApp</button>
+        <a class="quote-lookup" href="cotizacion.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3 3V21H6zM15 3.5V7h3M9 11h6M9 14h6M9 17h4"/></svg>
+          Ver mi cotización
+        </a>
         <details class="mobile-menu">
-          <summary aria-label="Menú"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary>
+          <summary aria-label="Abrir menú"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></summary>
           <nav aria-label="Navegación móvil">
             <a href="#viajes">Viajes</a>
             <a href="#cuidado">Nuestro cuidado</a>
             <a href="#proceso">Cómo funciona</a>
             <a href="#preguntas">Preguntas</a>
             <a href="cotizacion.html">Ver mi cotización</a>
-            <a href="#contacto">Contacto</a>
-            <button type="button" data-whatsapp>Consultar por WhatsApp</button>
           </nav>
         </details>
       </div>
     </header>
 
     <main id="contenido">
-      <section class="hero wrap" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <h1 id="hero-title">Traslados de mascotas <span>en Montevideo y al interior.</span></h1>
-          <p class="hero-step-summary" data-hero-step-summary>Llevamos perros y gatos dentro de Montevideo y entre Montevideo y el interior. Indicá desde dónde salís, hacia dónde vas y cuándo; cotizá el viaje en la web y coordiná por WhatsApp.</p>
-          <div class="hero-steps" data-hero-steps hidden>
-            <p class="hero-step-text" data-hero-step-text aria-hidden="true"><span class="hero-step-item"><span class="hero-step-number">01</span><span class="hero-step-label">¿Desde dónde?</span></span></p>
+      <section class="hero" id="viajes" aria-labelledby="hero-title">
+        <div class="hero-inner">
+          <img class="hero-bursts" src="assets/plates/heading-bursts.png" alt="" width="1438" height="1093" aria-hidden="true" />
+          <div class="hero-copy">
+            <h1 id="hero-title">Traslados de mascotas <span>en Montevideo y al interior</span></h1>
+            <p>Viajamos con perros y gatos en Montevideo y entre Montevideo y el interior.</p>
+            <button class="button button-large hero-cta" type="button" data-trip-open>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
+              <span>Cotizar viaje</span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="hero-disclaimer">Cotizar no reserva el viaje.</p>
           </div>
-          <button class="button button-large" type="button" data-trip-open>Cotizar viaje</button>
-          <div class="hero-facts" aria-label="Datos principales del servicio">
-            <span>Montevideo e interior</span>
-            <span>Hasta 2 perros y 2 gatos</span>
-            <span>Cotización online</span>
+          <div class="hero-photo">
+            <img src="assets/plates/vehicle-photo.png" alt="Camioneta vista de costado y desde atrás" width="1706" height="960" fetchpriority="high" />
+          </div>
+          <div class="hero-map" aria-label="Viajes en Montevideo y al interior de Uruguay">
+            <img src="assets/plates/top-route.png" alt="" width="2024" height="777" aria-hidden="true" />
+            <span class="map-label map-label-montevideo">Montevideo</span>
+            <span class="map-label map-label-interior">Interior<br />de Uruguay</span>
           </div>
         </div>
-        <div class="hero-art">
-          <div class="hero-art-spot" aria-hidden="true"></div>
-          <img src="assets/perro-gato-conceptual-da7645b5.webp" alt="Imagen conceptual de un perro y un gato juntos" width="900" height="985" fetchpriority="high" />
-          <div class="hero-art-note">Imagen ilustrativa</div>
+        <img class="hero-road" src="assets/plates/lower-road.png" alt="" width="2600" height="443" aria-hidden="true" />
+      </section>
+
+      <section class="process-section" id="proceso" aria-labelledby="process-title">
+        <div class="section-shell">
+          <h2 id="process-title">Así coordinamos tu viaje</h2>
+          <ol class="process-steps">
+            <li>
+              <span class="process-number">01</span>
+              <h3>Contanos el recorrido</h3>
+              <p>Indicá origen, destino y horario.</p>
+            </li>
+            <li>
+              <span class="process-number">02</span>
+              <h3>Revisá la cotización</h3>
+              <p>Ves el precio estimado cuando podemos calcular la ruta.</p>
+            </li>
+            <li>
+              <span class="process-number">03</span>
+              <h3>Coordinamos contigo</h3>
+              <p>Consultá disponibilidad por WhatsApp.</p>
+            </li>
+          </ol>
         </div>
       </section>
 
-      <section class="section journeys wrap" id="viajes" aria-labelledby="journeys-title">
-        <div class="route-feature" data-route-feature>
-          <div class="route-pin" data-route-pin>
-          <div class="section-head">
-            <h2 id="journeys-title"><span class="title-dark">Para empezar,</span> <span>contanos tres cosas.</span></h2>
+      <section class="care-section" id="cuidado" aria-labelledby="care-title">
+        <div class="section-shell care-grid">
+          <div>
+            <p class="section-kicker">Nuestro cuidado</p>
+            <h2 id="care-title">Cada mascota viaja con su lugar.</h2>
           </div>
-          <div class="route-stage" data-route-stage>
-            <svg class="route-map" viewBox="0 0 1000 460" role="img" aria-labelledby="route-title route-description">
-              <title id="route-title">La camioneta recorre el camino entre origen y destino</title>
-              <desc id="route-description">Escena ilustrativa: un perro sonriente en primer plano se superpone a la cúpula de una camioneta gris. Ambos avanzan juntos de Origen a Destino mientras bajás por la página. Durante el recorrido aparecen tres preguntas: desde dónde salís, cuántas mascotas viajan y hacia dónde vas.</desc>
-              <rect width="1000" height="700" fill="#caecd8"/>
-              <path d="M0 36C169 71 242 8 402 39c148 29 226 0 381 1 91 0 153 32 217 20V0H0Z" fill="#ddf4e6"/>
-              <path d="M0 404c142-63 263-58 381-18 147 51 288-34 409-13 101 18 138 71 210 70v257H0Z" fill="#b7e3c8"/>
-              <path d="M0 455c131-26 221-8 332 35 143 55 249 10 353-21 118-35 205-28 315 18v213H0Z" fill="#a8dabb" opacity=".5"/>
-              <path d="M49 103c118 23 171-16 260-16m476 236c67-17 107-15 164 9M35 449c79-33 139-28 199-10" stroke="#f3fff7" stroke-width="2" opacity=".65" fill="none" stroke-linecap="round"/>
-              <path class="route-road" data-route-road="" d="M165 310C280 265 330 255 430 262S610 290 685 245 775 190 835 160" fill="none" stroke="#eff9ee" stroke-width="33" stroke-linecap="round"/>
-              <path class="route-base" data-route-path="" d="M165 310C280 265 330 255 430 262S610 290 685 245 775 190 835 160" fill="none" stroke="#27664B" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 18" opacity=".8"/>
-              <path class="route-trail" data-route-trail="" d="M165 310C280 265 330 255 430 262S610 290 685 245 775 190 835 160" fill="none" stroke="#27664B" stroke-width="5" stroke-linecap="round" opacity="0"/>
-              <g class="route-marker" data-route-start="" transform="translate(175 312)">
-                <circle r="30" fill="#205f45"/><circle r="20" fill="none" stroke="#dff7e8" stroke-width="2" opacity=".8"/>
-                <path d="m-11 2 11-10L11 2v11H-11Z" fill="#f8fff9"/><path d="M-3 13V4h6v9" stroke="#205f45" stroke-width="2"/>
-                <rect x="-42" y="45" width="84" height="32" rx="16" fill="#f9fff9"/><text x="0" y="66" text-anchor="middle">Origen</text>
-              </g>
-              <g class="route-marker route-marker-end" data-route-end="" transform="translate(825 132)">
-                <circle class="arrival-ring" r="39" fill="none" stroke="#27664B" stroke-width="3" opacity=".23"/>
-                <circle r="30" fill="#205f45"/><circle r="20" fill="none" stroke="#dff7e8" stroke-width="2" opacity=".8"/>
-                <path d="M-8-8v21M-7-7H10L5 0l5 7H-7" stroke="#f8fff9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <rect x="19" y="-104" width="92" height="32" rx="16" fill="#f9fff9"/><text x="65" y="-83" text-anchor="middle">Destino</text>
-              </g>
-              <g class="route-midpoint" data-route-midpoint="" transform="translate(500 245)"><circle r="13" fill="#f8c6ad" stroke="#fff7ee" stroke-width="5"/></g>
-              <g class="route-vehicle" data-route-vehicle="" transform="translate(165 310) scale(.69)">
-                <ellipse cx="0" cy="1" rx="71" ry="5" fill="#205f45" opacity=".16"/>
-                <image class="route-vehicle-truck" href="assets/camioneta-base-6e122977.webp" x="-91" y="-78" width="182" height="78" preserveAspectRatio="xMidYMid meet"/>
-                <image class="route-vehicle-dog" href="assets/perro-sonriente-recorte-7fa0def6.webp" x="-108" y="-132" width="120" height="102" preserveAspectRatio="xMidYMid meet"/>
-              </g>
-            </svg>
-            <div class="route-bubble" data-route-bubble aria-hidden="true">¿Desde dónde salen?</div>
-            <span class="route-scene-note">Recorrido ilustrativo</span>
-          </div>
-          <div class="route-controls">
-            <p data-route-status aria-live="polite" aria-atomic="true"><span>Contanos desde dónde salen tus mascotas.</span></p>
-            <button class="route-replay" type="button" data-route-replay hidden>Repetir recorrido</button>
-          </div>
-          </div>
-        </div>
-        <div class="journey-grid">
-          <article class="journey-card journey-primary">
-            <div class="journey-content"><h3>Montevideo</h3><p>Cotizá traslados dentro de Montevideo.</p><button class="text-action" type="button" data-trip-open>Cotizar viaje</button></div>
-          </article>
-          <article class="journey-card journey-secondary">
-            <div class="journey-content"><h3>Interior</h3><p>Cotizá viajes entre Montevideo y el interior. Si podemos verificar la ruta y sus peajes, verás el precio en la web.</p><button class="text-action" type="button" data-trip-open>Cotizar viaje</button></div>
-          </article>
-        </div>
-      </section>
-
-      <section class="vehicle-section" id="cuidado" aria-labelledby="vehicle-title">
-        <div class="vehicle-grid wrap">
-          <div class="vehicle-copy">
-            <h2 id="vehicle-title">Van con personas que <span>aman a los animales.</span></h2>
-            <p>Queremos que viajen seguros y bien cuidados. Preparamos el espacio para cada mascota y podemos llevar hasta 2 perros y 2 gatos en un mismo viaje.</p>
-            <div class="vehicle-lines">
-              <p><strong>Perros</strong><br />Los perros viajan seguros dentro de la cúpula, con ventilación.</p>
-              <p><strong>Gatos</strong><br />Cada gato viaja en su transportín, sujeto con el cinturón de seguridad en el asiento trasero de la camioneta.</p>
-            </div>
-          </div>
-          <div class="photo-collection" aria-label="Foto de la camioneta de PetWay">
-            <figure class="vehicle-photo photo-main">
-              <img src="assets/vehiculo-petway-editado-c5c20ca1.webp" alt="Camioneta de PetWay vista de costado y desde atrás" width="1200" height="676" loading="lazy" />
-              <figcaption>Nuestra camioneta para traslados</figcaption>
-            </figure>
+          <div class="care-copy">
+            <p>Podemos trasladar hasta dos perros y dos gatos en un mismo viaje.</p>
+            <p>Nos contás quiénes viajan y acordamos los detalles antes de salir.</p>
+            <button class="text-action" type="button" data-trip-open>Cotizar un viaje <span aria-hidden="true">→</span></button>
           </div>
         </div>
       </section>
 
-      <section class="section process wrap" id="proceso" aria-labelledby="process-title">
-        <div class="section-head centered">
-          <h2 id="process-title">Así coordinamos <span>tu viaje.</span></h2>
-        </div>
-        <ol class="steps">
-          <li><span class="step-number">1</span><h3>Cotizás en la web</h3><p>Elegís el recorrido y el horario. Te mostramos el precio estimado si podemos calcular la ruta.</p></li>
-          <li><span class="step-number">2</span><h3>Consultás disponibilidad</h3><p>Nos escribís por WhatsApp con la cotización para revisar los detalles del traslado.</p></li>
-          <li><span class="step-number">3</span><h3>Coordinamos el viaje</h3><p>Confirmamos disponibilidad y precio antes de acordar el traslado.</p></li>
-        </ol>
-        <p class="draft-note">Cotizar no reserva el viaje ni confirma disponibilidad.</p>
-      </section>
-
-      <section class="coverage-section" aria-labelledby="coverage-title">
-        <div class="coverage-inner wrap">
-          <h2 id="coverage-title">También viajamos al interior. <span>Cotizá tu recorrido en la web.</span></h2>
-          <p>Entre Montevideo y el interior, de ida o ida y vuelta. Si la ruta requiere revisión, te ayudamos a definir el precio.</p>
-          <button class="button button-large" type="button" data-trip-open>Cotizar viaje</button>
-        </div>
-      </section>
-
-      <section class="section faq wrap" id="preguntas" aria-labelledby="faq-title">
-        <div class="section-head centered">
-          <h2 id="faq-title">Información <span>general</span></h2>
-          <p>Cómo viajan, cómo cotizar y qué necesitás para coordinar un traslado.</p>
-        </div>
-        <div class="faq-grid">
-          <details><summary>¿Cómo cotizo un traslado de mascotas?<span class="plus-icon" aria-hidden="true"></span></summary><p>Elegí el origen, el destino, la fecha, la hora y si el viaje es de ida y vuelta. Si podemos calcular la ruta, verás un precio estimado. La cotización es válida por 14 días desde que la hacés. Después consultanos disponibilidad por WhatsApp. Cotizar no reserva el viaje.</p></details>
-          <details><summary>¿Cuántas mascotas pueden viajar?<span class="plus-icon" aria-hidden="true"></span></summary><p>Podemos llevar hasta 2 perros y 2 gatos en un mismo viaje. Cuando coordinemos por WhatsApp, contanos cuántos viajan para preparar el espacio de cada uno.</p></details>
-          <details><summary>¿Cómo viajan los perros y los gatos?<span class="plus-icon" aria-hidden="true"></span></summary><p>Los perros viajan seguros dentro de la cúpula con ventilación. Cada gato viaja en su propio transportín, sujeto con el cinturón de seguridad en el asiento trasero.</p></details>
-          <details><summary>¿A dónde pueden viajar?<span class="plus-icon" aria-hidden="true"></span></summary><p>Hacemos traslados dentro de Montevideo y viajes entre Montevideo y el interior de Uruguay. Podés cotizar ambos en la web. Si no podemos verificar la ruta o los peajes, revisamos el precio de forma manual.</p></details>
-          <details><summary>¿Qué métodos de pago aceptan?<span class="plus-icon" aria-hidden="true"></span></summary><p>Aceptamos transferencia bancaria y Mercado Pago. Al coordinar el viaje, te indicamos cómo pagar con el medio que elijas.</p></details>
-          <details><summary>¿La cantidad de mascotas cambia el precio?<span class="plus-icon" aria-hidden="true"></span></summary><p>No. Dentro del cupo de hasta 2 perros y 2 gatos, la cantidad no cambia el precio. Cotizá el recorrido en la web y consultanos disponibilidad por WhatsApp.</p></details>
-        </div>
-      </section>
-
-      <section class="contact-section wrap" id="contacto" aria-labelledby="contact-title">
-        <div>
-          <h2 id="contact-title">¿A dónde viaja tu mascota?</h2>
-          <p>Cotizá un traslado dentro de Montevideo o entre Montevideo y el interior.</p>
-          <div class="contact-actions">
-            <button class="button button-light" type="button" data-trip-open>Cotizar viaje</button>
-            <button class="button button-contact-outline" type="button" data-whatsapp>Consultar por WhatsApp</button>
+      <section class="faq-section" id="preguntas" aria-labelledby="faq-title">
+        <div class="section-shell faq-layout">
+          <div>
+            <p class="section-kicker">Preguntas frecuentes</p>
+            <h2 id="faq-title">Lo esencial, antes de viajar.</h2>
           </div>
-          <p class="contact-channels">También podés escribirnos a <a href="mailto:petwayuy@gmail.com">petwayuy@gmail.com</a> o encontrarnos en Instagram como <a href="https://www.instagram.com/petway.uy/" target="_blank" rel="noopener noreferrer">@petway.uy</a>.</p>
+          <div class="faq-list">
+            <details>
+              <summary>¿A dónde puede viajar mi mascota?<span aria-hidden="true">+</span></summary>
+              <p>Hacemos viajes dentro de Montevideo y entre Montevideo y el interior de Uruguay. Podés consultar el recorrido en la cotización.</p>
+            </details>
+            <details>
+              <summary>¿Cotizar reserva el viaje?<span aria-hidden="true">+</span></summary>
+              <p>No. La cotización muestra un precio estimado cuando podemos calcular la ruta. Luego confirmamos disponibilidad y detalles contigo por WhatsApp.</p>
+            </details>
+            <details>
+              <summary>¿Cuántas mascotas pueden viajar?<span aria-hidden="true">+</span></summary>
+              <p>Hasta dos perros y dos gatos en un mismo viaje. Contanos cuántos viajan para revisar sus necesidades al coordinar.</p>
+            </details>
+            <details>
+              <summary>¿Cómo puedo pagar?<span aria-hidden="true">+</span></summary>
+              <p>Aceptamos transferencia bancaria y Mercado Pago. Te indicamos los datos al coordinar el viaje.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-section" id="contacto" aria-labelledby="closing-title">
+        <div class="section-shell closing-grid">
+          <div>
+            <p class="section-kicker">Tu próximo recorrido</p>
+            <h2 id="closing-title">¿A dónde viaja tu mascota?</h2>
+          </div>
+          <div class="closing-actions">
+            <button class="button button-light" type="button" data-trip-open>Cotizar viaje <span aria-hidden="true">→</span></button>
+            <p>Cotizar no reserva el viaje. Confirmamos disponibilidad al coordinar.</p>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="footer wrap">
-      <p><img class="footer-logo" src="assets/petway-horizontal.png" alt="PetWay" width="720" height="186" /><br />Traslados de mascotas · Montevideo y viajes al interior</p>
-      <nav aria-label="Enlaces del pie"><a href="#inicio">Inicio</a><a href="#viajes">Viajes</a><a href="#preguntas">Preguntas</a><a href="privacidad.html">Privacidad</a></nav>
-      <div class="footer-socials" role="group" aria-label="Canales de contacto">
-        <a class="footer-social-icon" href="https://www.instagram.com/petway.uy/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de PetWay (@petway.uy)" title="@petway.uy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
-        <button class="footer-social-icon" type="button" data-whatsapp aria-label="Escribir a PetWay por WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.3 11.7a8.3 8.3 0 0 1-12.2 7.3L3 20l1-5a8.3 8.3 0 1 1 16.3-3.3Z"/><path d="M8.5 8.4c.2-.4.5-.4.8-.4h.5l1 2.1-.6.8c.7 1.2 1.8 2.2 3 2.8l.8-.7 2.1 1c0 .6-.4 1.4-1.1 1.7-1.1.5-2.3 0-3.7-.8a10.5 10.5 0 0 1-3.5-3.4c-.9-1.4-1.1-2.6-.3-3.1Z"/></svg></button>
-        <a class="footer-social-icon" href="mailto:petwayuy@gmail.com" aria-label="Enviar correo a PetWay (petwayuy@gmail.com)" title="petwayuy@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a>
+    <footer class="footer">
+      <div class="section-shell footer-inner">
+        <div>
+          <img class="footer-logo" src="assets/petway-horizontal.png" alt="PetWay" width="720" height="186" />
+          <p>Montevideo y viajes al interior.</p>
+        </div>
+        <nav aria-label="Enlaces del pie">
+          <a href="#inicio">Inicio</a>
+          <a href="#proceso">Cómo funciona</a>
+          <a href="#preguntas">Preguntas</a>
+          <a href="cotizacion.html">Mi cotización</a>
+          <a href="privacidad.html">Privacidad</a>
+        </nav>
+        <div class="footer-contact">
+          <button type="button" data-whatsapp>WhatsApp</button>
+          <a href="mailto:petwayuy@gmail.com">Correo</a>
+          <a href="https://www.instagram.com/petway.uy/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
       </div>
     </footer>
 
@@ -244,7 +215,7 @@
       <div class="trip-dialog-head">
         <div>
           <h2 id="trip-dialog-title">Contanos el viaje</h2>
-          <small>Hasta 2 perros y 2 gatos incluidos.</small>
+          <small>Podemos trasladar hasta 2 perros y 2 gatos.</small>
         </div>
         <button class="dialog-close" type="button" data-trip-close aria-label="Cerrar formulario"><span aria-hidden="true"></span></button>
       </div>

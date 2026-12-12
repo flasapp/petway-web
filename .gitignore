@@ -6,3 +6,5 @@ node_modules/
 .petway-local/
 dist/
 .DS_Store
+.impeccable/
+/assets/

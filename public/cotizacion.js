@@ -210,7 +210,7 @@ document.querySelector('#edit-button').addEventListener('click', async () => {
   fillEditForm();
   editSection.hidden = false;
   document.querySelector('#edit-title').focus({ preventScroll: true });
-  editSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  editSection.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   editStatus.textContent = 'Preparando la edición…';
   try { await ensureSession(); editStatus.textContent = ''; }
   catch (error) { editStatus.textContent = error.message; }
@@ -219,6 +219,7 @@ document.querySelector('#cancel-edit').addEventListener('click', () => { editSec
 
 for (const input of [fields.origin, fields.destination, fields.return]) {
   const suggestions = input.nextElementSibling;
+  const field = input.closest('.place-field');
   let timer;
   let controller;
   input.addEventListener('input', () => {
@@ -243,6 +244,7 @@ for (const input of [fields.origin, fields.destination, fields.return]) {
             input.value = match.label;
             input.dataset.placeId = match.id;
             suggestions.hidden = true;
+            input.focus();
           });
           suggestions.append(button);
         }
@@ -250,7 +252,32 @@ for (const input of [fields.origin, fields.destination, fields.return]) {
       } catch (error) { if (error.name !== 'AbortError') editStatus.textContent = 'No pudimos buscar direcciones. Intentá de nuevo.'; }
     }, 300);
   });
-  input.addEventListener('blur', () => setTimeout(() => { suggestions.hidden = true; }, 150));
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown' && !suggestions.hidden) {
+      event.preventDefault();
+      suggestions.querySelector('button')?.focus();
+    } else if (event.key === 'Escape') {
+      suggestions.hidden = true;
+    }
+  });
+  suggestions.addEventListener('keydown', (event) => {
+    const buttons = [...suggestions.querySelectorAll('button')];
+    const index = buttons.indexOf(document.activeElement);
+    if (event.key === 'ArrowDown' && index < buttons.length - 1) {
+      event.preventDefault();
+      buttons[index + 1].focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      (buttons[index - 1] || input).focus();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      suggestions.hidden = true;
+      input.focus();
+    }
+  });
+  field.addEventListener('focusout', (event) => {
+    if (!field.contains(event.relatedTarget)) suggestions.hidden = true;
+  });
 }
 
 editForm.addEventListener('submit', async (event) => {
