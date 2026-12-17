@@ -1,0 +1,53 @@
+.service-page { background: #f8faf6; color: #173b2a; }
+.service-shell { width: min(100% - 48px, 1160px); margin-inline: auto; }
+.service-header { background: #9ce6bd; }
+.service-header .service-shell { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 108px; padding-block: 18px; }
+.service-brand img { display: block; width: clamp(170px, 21vw, 260px); height: auto; }
+.service-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 13px 24px; }
+.service-nav a { font-size: 15px; font-weight: 900; text-decoration: none; }
+.service-nav a:hover, .service-footer a:hover { text-decoration: underline; }
+.service-nav .service-nav-cta { padding: 12px 18px; border: 2px solid #173b2a; border-radius: 14px; }
+.service-hero { padding: clamp(72px, 9vw, 120px) 0; background: #9ce6bd; }
+.service-hero .service-shell { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: clamp(32px, 5vw, 80px); }
+.service-kicker { margin: 0 0 14px; color: #27664b; font-size: 14px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.service-hero h1 { margin: 0; font-size: clamp(45px, 5.5vw, 72px); line-height: 1.07; text-wrap: balance; }
+.service-lead { max-width: 650px; margin: 24px 0 28px; font-size: clamp(19px, 2vw, 24px); font-weight: 700; line-height: 1.45; }
+.service-hero-note { margin: 12px 0 0; font-size: 14px; }
+.service-hero figure { margin: 0; }
+.service-hero img { display: block; width: 100%; height: auto; border-radius: 25px; box-shadow: 0 22px 48px rgba(23,59,42,.16); }
+.service-hero figcaption { margin-top: 10px; font-size: 13px; }
+.service-button { display: inline-flex; align-items: center; justify-content: center; min-height: 55px; padding: 14px 23px; border-radius: 15px; background: #27664b; color: white; font-weight: 900; text-decoration: none; }
+.service-button:hover { background: #1f553e; }
+.service-section { padding: 85px 0; }
+.service-section h2 { max-width: 750px; margin: 0 0 22px; font-size: clamp(34px, 4vw, 50px); line-height: 1.15; }
+.service-section p { max-width: 770px; font-size: 18px; }
+.service-section-alt { background: #e6f6ec; }
+.service-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
+.service-card { padding: 30px; border: 1px solid #c8dfd0; border-radius: 24px; background: white; }
+.service-card h3 { margin: 0 0 10px; font-size: 27px; }
+.service-card p { margin: 0; }
+.service-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px; margin: 30px 0 0; padding: 0; list-style: none; }
+.service-steps li { padding-top: 18px; border-top: 2px solid #27664b; }
+.service-steps strong { display: block; font-family: var(--display); font-size: 25px; }
+.service-steps p { margin: 9px 0 0; font-size: 16px; }
+.service-faq details { max-width: 850px; padding: 20px 0; border-bottom: 1px solid #c8dfd0; }
+.service-faq summary { font-size: 20px; font-weight: 900; cursor: pointer; }
+.service-faq details p { margin-bottom: 0; font-size: 17px; }
+.service-close { padding: 75px 0; background: #173b2a; color: white; }
+.service-close h2 { max-width: 700px; margin: 0 0 15px; color: white; font-size: clamp(36px, 4vw, 52px); }
+.service-close p { max-width: 700px; margin-bottom: 24px; }
+.service-close .service-button { background: #9ce6bd; color: #173b2a; }
+.service-footer { padding: 40px 0; }
+.service-footer .service-shell { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; }
+.service-footer img { display: block; width: 175px; height: auto; margin-bottom: 10px; }
+.service-footer p { margin: 0; font-size: 14px; }
+.service-footer nav { display: flex; flex-wrap: wrap; gap: 12px 22px; align-content: start; }
+.service-footer a { font-size: 14px; font-weight: 800; text-decoration: none; }
+@media (max-width: 760px) {
+  .service-header .service-shell { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .service-nav { justify-content: flex-start; gap: 10px 20px; }
+  .service-hero .service-shell, .service-columns, .service-steps { grid-template-columns: 1fr; }
+  .service-hero { padding: 55px 0 65px; }
+  .service-section { padding: 65px 0; }
+  .service-steps { gap: 23px; }
+}

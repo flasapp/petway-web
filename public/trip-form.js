@@ -568,6 +568,9 @@ if (tripDialog) {
       origin.focus({ preventScroll: true });
     });
   });
+  if (window.location.hash === '#cotizar') {
+    document.querySelector('[data-trip-open]')?.click();
+  }
 
   tripDialog.querySelector('[data-trip-close]').addEventListener('click', closeTripDialog);
   tripDialog.addEventListener('click', (event) => {

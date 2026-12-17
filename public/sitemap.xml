@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://petway.flasap.com.uy/</loc>
+    <loc>https://petway.uy/</loc>
+  </url>
+  <url>
+    <loc>https://petway.uy/traslados-de-mascotas-montevideo/</loc>
+  </url>
+  <url>
+    <loc>https://petway.uy/traslados-de-mascotas-interior/</loc>
   </url>
 </urlset>

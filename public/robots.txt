@@ -1,1 +1,1 @@
-Sitemap: https://petway.flasap.com.uy/sitemap.xml
+Sitemap: https://petway.uy/sitemap.xml

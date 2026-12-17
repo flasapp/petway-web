@@ -6,7 +6,7 @@ Landing pública de PetWay. Para verla localmente, desde este repositorio:
 npm run dev
 ```
 
-Abrir `http://127.0.0.1:5173` en el navegador. Para usar otro puerto: `PORT=5174 npm run dev`. No abrir `public/index.html` directamente ni con Live Server: la URL de la API y la clave pública se inyectan al iniciar el servidor. Requiere Node.js 18 o posterior y `npm install` antes del primer uso. Diseñado para escritorio y móvil; **no es una web publicada ni un sistema de reservas**.
+Abrir `http://127.0.0.1:5173` en el navegador. Para usar otro puerto: `PORT=5174 npm run dev`. No abrir `public/index.html` directamente ni con Live Server: la URL de la API y la clave pública se inyectan al iniciar el servidor. Requiere Node.js 18 o posterior y `npm install` antes del primer uso. Diseñado para escritorio y móvil; cotizar no constituye una reserva.
 
 ## Despliegue en Dokploy
 
@@ -82,3 +82,5 @@ Lighting/mood: soft daylight, warm and trustworthy, subtle realistic shadow unde
 Color palette: neutral fur tones that work against pastel mint #9CE6BD and warm off-white.
 Constraints: no vehicle, no cage, no carrier, no people, no collar branding, no text, no logo, no watermark.
 ```
+
+La migración de dominio y el seguimiento SEO se detallan en [SEO-OPERACION.md](SEO-OPERACION.md).

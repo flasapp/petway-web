@@ -8,6 +8,10 @@ import { readConfig } from './config.mjs';
 const root = resolve(fileURLToPath(new URL('../public/', import.meta.url)));
 const config = readConfig(process.env);
 const host = process.env.HOST || '127.0.0.1';
+const servicePages = new Map([
+  ['/traslados-de-mascotas-montevideo/', '/traslados-de-mascotas-montevideo.html'],
+  ['/traslados-de-mascotas-interior/', '/traslados-de-mascotas-interior.html'],
+]);
 const mimeTypes = {
   '.css': 'text/css; charset=utf-8', '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.jpg': 'image/jpeg', '.png': 'image/png',
@@ -16,8 +20,12 @@ const mimeTypes = {
 };
 
 createServer(async (request, response) => {
+  let url;
   let pathname;
-  try { pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname); }
+  try {
+    url = new URL(request.url, 'http://localhost');
+    pathname = decodeURIComponent(url.pathname);
+  }
   catch { response.writeHead(400).end(); return; }
 
   if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -25,13 +33,30 @@ createServer(async (request, response) => {
     return;
   }
 
-  if (pathname === '/index.html') {
-    const search = new URL(request.url, 'http://localhost').search;
-    response.writeHead(308, { Location: `/${search}`, 'Cache-Control': 'no-store' }).end();
+  const requestedPath = pathname;
+  if (pathname === '/index.html') pathname = '/';
+  for (const [canonicalPath, sourcePath] of servicePages) {
+    if (pathname === sourcePath || pathname === canonicalPath.slice(0, -1)) {
+      pathname = canonicalPath;
+      break;
+    }
+  }
+  const location = `${pathname === requestedPath ? url.pathname : pathname}${url.search}`;
+  const requestHost = request.headers.host?.split(':')[0]?.toLowerCase();
+  if (requestHost === 'petway.flasap.com.uy' || requestHost === 'www.petway.uy') {
+    response.writeHead(301, {
+      Location: `https://petway.uy${location}`,
+      'Cache-Control': 'public, max-age=3600',
+    }).end();
     return;
   }
 
-  const file = resolve(root, `.${pathname === '/' ? '/index.html' : pathname}`);
+  if (location !== `${url.pathname}${url.search}`) {
+    response.writeHead(308, { Location: location, 'Cache-Control': 'no-store' }).end();
+    return;
+  }
+
+  const file = resolve(root, `.${servicePages.get(pathname) || (pathname === '/' ? '/index.html' : pathname)}`);
   if (file !== root && !file.startsWith(root + sep)) {
     response.writeHead(403).end();
     return;

@@ -116,6 +116,7 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
 .journey-card:hover .text-action[data-trip-open]::after { transform: translateX(4px) rotate(45deg); }
 .journey-content h3 { margin-bottom: 9px; font-size: 32px; }
 .journey-content p { max-width: 500px; margin-bottom: 20px; }
+.journey-detail-link { display: block; width: fit-content; margin-top: 16px; color: var(--action); font-size: 15px; font-weight: 800; text-decoration: underline; }
 .text-action { padding: 0 0 4px; border: 0; border-bottom: 2px solid currentColor; background: transparent; color: var(--action); font-weight: 800; }
 .text-action[data-whatsapp]::after, .text-action[data-trip-open]::after { margin-left: 12px; }
 .text-action:hover { color: var(--ink); }
