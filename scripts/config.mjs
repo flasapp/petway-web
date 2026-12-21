@@ -12,10 +12,13 @@ export function readConfig(env) {
   const backendApiUrl = requiredText(env, 'BACKEND_API_URL').replace(/\/$/, '');
   if (!/^https?:\/\//.test(backendApiUrl)) throw new Error('BACKEND_API_URL debe ser una URL HTTP.');
   if (env.NODE_ENV === 'production' && !backendApiUrl.startsWith('https://')) throw new Error('BACKEND_API_URL debe usar HTTPS.');
+  const mapsBrowserApiKey = env.MAPS_BROWSER_API_KEY?.trim() || '';
+  if (mapsBrowserApiKey && !/^[A-Za-z0-9_-]{20,200}$/.test(mapsBrowserApiKey)) throw new Error('MAPS_BROWSER_API_KEY no es válida.');
   return Object.freeze({
     port, whatsappNumber, backendApiUrl,
     enableMap: env.ENABLE_MAP?.trim() === 'true',
     enableMessage: env.ENABLE_MESSAGE?.trim() === 'true',
     turnstileSiteKey: requiredText(env, 'TURNSTILE_SITE_KEY'),
+    mapsBrowserApiKey,
   });
 }

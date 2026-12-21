@@ -10,4 +10,9 @@
 @media(max-width:540px){.has-quote .intro{padding:20px 0 29px}.has-quote .lookup{padding:16px}.trip-type label{margin:0 15px 8px 0}}
 @media(max-width:780px){.price-panel{order:-1}}
 .direct-quote .quote-view{padding-top:50px}.direct-status{padding:70px 0;color:var(--green);font-weight:800}.direct-status p{margin:0}
+.pin-select{display:block;margin-top:7px;padding:0;border:0;background:none;color:var(--green);font-size:13px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#edit-pin-panel,#edit-contact{margin-top:23px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--mist)}
+#edit-pin-panel p,#edit-contact p{margin:0 0 10px;color:var(--muted);font-size:14px}
+#edit-pin-map{height:340px;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:white}
+#edit-pin-panel .button{margin:10px 8px 0 0}
 @media(max-width:780px){.direct-quote .quote-view{padding-top:34px}.direct-status{padding:45px 0}}

@@ -69,6 +69,7 @@ createServer(async (request, response) => {
         .replace('__ENABLE_MAP__', String(config.enableMap))
         .replace('__ENABLE_MESSAGE__', String(config.enableMessage))
         .replace('__TURNSTILE_SITE_KEY__', config.turnstileSiteKey || '')
+        .replace('__MAPS_BROWSER_API_KEY__', config.mapsBrowserApiKey || '')
         .replace('__BACKEND_API_URL__', config.backendApiUrl)
       : await readFile(file);
     response.writeHead(200, {

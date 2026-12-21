@@ -54,10 +54,10 @@
     <script src="script.js?v=20261211g" defer></script>
     <script src="vendor/flatpickr/flatpickr.min.js" defer></script>
     <script src="vendor/flatpickr/es.js" defer></script>
-    <script src="trip-form.js?v=20261208f" defer></script>
+    <script src="trip-form.js?v=20261220a" defer></script>
     <script src="route-animation.js" defer></script>
   </head>
-  <body data-whatsapp-number="__WHATSAPP_NUMBER__" data-enable-map="__ENABLE_MAP__" data-enable-message="__ENABLE_MESSAGE__" data-turnstile-site-key="__TURNSTILE_SITE_KEY__" data-backend-api-url="__BACKEND_API_URL__">
+  <body data-whatsapp-number="__WHATSAPP_NUMBER__" data-enable-map="__ENABLE_MAP__" data-enable-message="__ENABLE_MESSAGE__" data-turnstile-site-key="__TURNSTILE_SITE_KEY__" data-backend-api-url="__BACKEND_API_URL__" data-maps-browser-api-key="__MAPS_BROWSER_API_KEY__">
     <a class="skip-link" href="#contenido">Ir al contenido</a>
     <header class="site-header" id="inicio">
       <div class="header-inner wrap">
@@ -259,12 +259,14 @@
             <input id="trip-origin" name="origin" type="text" autocomplete="off" data-place-input aria-describedby="trip-origin-error" required />
             <div class="trip-suggestions" data-suggestions hidden></div>
             <small class="trip-error" id="trip-origin-error" hidden>Decinos desde dónde salen.</small>
+            <button class="trip-pin-button" type="button" data-pin-for="origin" hidden>Marcar origen en el mapa</button>
           </div>
           <div class="trip-field">
             <label for="trip-destination">Dirección de destino</label>
             <input id="trip-destination" name="destination" type="text" autocomplete="off" data-place-input aria-describedby="trip-destination-error" required />
             <div class="trip-suggestions" data-suggestions hidden></div>
             <small class="trip-error" id="trip-destination-error" hidden>Decinos a dónde van.</small>
+            <button class="trip-pin-button" type="button" data-pin-for="destination" hidden>Marcar destino en el mapa</button>
           </div>
           <div class="trip-field trip-date-field">
             <label for="trip-departure">¿Cuándo saldrían?</label>
@@ -296,19 +298,45 @@
             <input id="trip-return" name="return" type="text" autocomplete="off" data-place-input aria-describedby="trip-return-error" />
             <div class="trip-suggestions" data-suggestions hidden></div>
             <small class="trip-error" id="trip-return-error" hidden>Indicá el destino final de la vuelta.</small>
+            <button class="trip-pin-button" type="button" data-pin-for="return" hidden>Marcar final de vuelta en el mapa</button>
           </div>
         </div>
+        <section class="trip-location-recovery" data-location-recovery hidden aria-live="polite">
+          <h3>Necesitamos ubicar mejor el recorrido</h3>
+          <p data-location-message></p>
+          <div class="trip-pin-map-panel" data-pin-map-panel hidden>
+            <p data-pin-instructions></p>
+            <div class="trip-pin-map" data-pin-map role="application" aria-label="Mapa para marcar el punto del viaje"></div>
+            <p data-pin-status role="status" aria-live="polite">Tocá el mapa para elegir el punto.</p>
+            <div class="trip-pin-actions">
+              <button class="button" type="button" data-pin-use disabled>Usar este punto</button>
+              <button class="button button-light" type="button" data-pin-close>Cerrar mapa</button>
+            </div>
+          </div>
+        </section>
         <div class="trip-instagram-offer">
           <strong>10% de descuento para seguidores de PetWay</strong>
           <p>Seguinos en <a href="https://www.instagram.com/petway.uy/" target="_blank" rel="noopener noreferrer">@petway.uy en Instagram</a>. Vas a ver el precio regular y el precio para seguidores en tu cotización. Confirmamos el descuento al coordinar por WhatsApp.</p>
         </div>
         <div class="trip-email-option">
-          <label class="trip-check" for="trip-email-opt-in"><input id="trip-email-opt-in" type="checkbox" /> Quiero recibir la cotización por mail</label>
-          <div class="trip-field" data-email-field hidden>
-            <label for="trip-email">Tu mail</label>
-            <input id="trip-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="nombre@ejemplo.com" aria-describedby="trip-email-error" />
-            <small class="trip-error" id="trip-email-error" hidden>Ingresá un mail válido para recibir la cotización.</small>
+          <div class="trip-contact-intro" data-contact-intro hidden>
+            <h3>Te pasamos el precio luego de revisarlo</h3>
+            <p>Dejanos un correo o celular para enviarte la cotización.</p>
           </div>
+          <div class="trip-contact-fields">
+            <div class="trip-field" data-email-field hidden>
+              <label for="trip-email">Tu correo</label>
+              <input id="trip-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="nombre@ejemplo.com" aria-describedby="trip-email-error" />
+              <small class="trip-error" id="trip-email-error" hidden>Ingresá un correo válido.</small>
+            </div>
+            <div class="trip-field" data-phone-field hidden>
+              <label for="trip-phone">Tu celular</label>
+              <input id="trip-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="50" placeholder="099 123 456" aria-describedby="trip-phone-error" />
+              <small class="trip-error" id="trip-phone-error" hidden>Ingresá un celular válido.</small>
+            </div>
+          </div>
+          <small class="trip-error" data-contact-error role="alert" hidden>Dejanos un correo o celular para enviarte el precio.</small>
+          <label class="trip-check" for="trip-email-opt-in"><input id="trip-email-opt-in" type="checkbox" /> Quiero recibir la cotización por mail</label>
         </div>
         <div class="trip-form-footer">
           <button class="button" type="submit">Cotizar viaje</button>

@@ -1,6 +1,7 @@
 const api = document.body.dataset.backendApiUrl;
 const siteKey = document.body.dataset.turnstileSiteKey;
 const whatsappNumber = document.body.dataset.whatsappNumber;
+const mapsKey = document.body.dataset.mapsBrowserApiKey;
 const lookupForm = document.querySelector('#lookup-form');
 const codeInput = document.querySelector('#quote-code');
 const lookupStatus = document.querySelector('#lookup-status');
@@ -27,6 +28,12 @@ let quote = null;
 let publicSession = null;
 let sessionExpires = 0;
 let challengePromise = null;
+const editPins = { origin: null, destination: null, return: null };
+let editPinTarget = null;
+let editCandidate = null;
+let editMap = null;
+let editCircle = null;
+let mapLoadPromise = null;
 
 function setText(selector, value) { document.querySelector(selector).textContent = value || ''; }
 function localParts(value) {
@@ -79,6 +86,9 @@ function render(data) {
   ].join('\n');
   document.querySelector('#whatsapp-link').href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsText)}`;
   document.querySelector('#edit-button').hidden = !data.editable;
+  document.querySelector('.quote-actions p').textContent = data.editable
+    ? 'Quien tenga el enlace puede ver y editar esta cotización.'
+    : 'Quien tenga el enlace puede ver esta cotización.';
   view.hidden = false;
   editSection.hidden = true;
   document.querySelector('#quote-title').focus({ preventScroll: true });
@@ -118,6 +128,7 @@ async function loadQuote(rawCode, { fromUrl = false } = {}) {
     lookupStatus.textContent = '';
     directStatus.hidden = true;
     render(result.data);
+    if (location.hash === '#editar' && result.data.editable) document.querySelector('#edit-button').click();
   } catch (error) {
     view.hidden = true;
     intro.hidden = false;
@@ -188,6 +199,12 @@ function fillEditForm() {
   fields.destination.dataset.placeId = quote.destination_place_id || '';
   fields.return.value = quote.return_address && quote.return_address !== quote.origin_address ? quote.return_address : '';
   fields.return.dataset.placeId = quote.return_place_id || '';
+  editPins.origin = quote.origin_pin || null;
+  editPins.destination = quote.destination_pin || null;
+  editPins.return = quote.return_pin || null;
+  document.querySelector('#edit-contact').hidden = true;
+  document.querySelector('#edit-email').value = '';
+  document.querySelector('#edit-phone').value = '';
   const parts = localParts(quote.departure_at);
   fields.date.value = parts.date;
   fields.time.value = parts.time;
@@ -217,12 +234,77 @@ document.querySelector('#edit-button').addEventListener('click', async () => {
 });
 document.querySelector('#cancel-edit').addEventListener('click', () => { editSection.hidden = true; editStatus.textContent = ''; document.querySelector('#edit-button').focus(); });
 
+function loadEditMap() {
+  if (window.google?.maps?.Map) return Promise.resolve(window.google.maps);
+  if (!mapsKey || mapsKey.startsWith('__')) return Promise.reject(new Error('El mapa no está disponible. Podés escribir la ubicación.'));
+  if (mapLoadPromise) return mapLoadPromise;
+  mapLoadPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    const callback = 'petwayEditMapReady';
+    let finished = false;
+    const done = (error) => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timer);
+      delete window[callback];
+      if (error) reject(error); else resolve(window.google.maps);
+    };
+    const timer = setTimeout(() => done(new Error('El mapa tardó demasiado. Podés escribir la ubicación.')), 15000);
+    window[callback] = () => done();
+    script.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(mapsKey) + '&v=weekly&loading=async&callback=' + callback;
+    script.async = true;
+    script.onerror = () => done(new Error('No pudimos abrir el mapa. Podés escribir la ubicación.'));
+    document.head.append(script);
+  }).catch((error) => { mapLoadPromise = null; throw error; });
+  return mapLoadPromise;
+}
+
+document.querySelectorAll('[data-edit-pin]').forEach((button) => button.addEventListener('click', async () => {
+  editPinTarget = button.dataset.editPin;
+  editCandidate = editPins[editPinTarget];
+  const panel = document.querySelector('#edit-pin-panel');
+  panel.hidden = false;
+  document.querySelector('#edit-pin-use').disabled = !editCandidate;
+  document.querySelector('#edit-pin-status').textContent = 'Cargando mapa…';
+  try {
+    const maps = await loadEditMap();
+    if (panel.hidden || editPinTarget !== button.dataset.editPin) return;
+    if (!editMap) {
+      editMap = new maps.Map(document.querySelector('#edit-pin-map'), { center: { lat: -32.8, lng: -56.2 }, zoom: 6, mapTypeControl: false, streetViewControl: false });
+      editMap.addListener('click', (event) => {
+        editCandidate = { lat: event.latLng.lat(), lng: event.latLng.lng() };
+        document.querySelector('#edit-pin-use').disabled = false;
+        document.querySelector('#edit-pin-status').textContent = 'Punto marcado.';
+        if (editCircle) editCircle.setMap(null);
+        editCircle = new maps.Circle({ map: editMap, center: editCandidate, radius: 130, strokeColor: '#27664b', fillColor: '#4acb7a', fillOpacity: 0.35 });
+      });
+    }
+    if (editCircle) editCircle.setMap(null);
+    editCircle = editCandidate ? new maps.Circle({ map: editMap, center: editCandidate, radius: 130, strokeColor: '#27664b', fillColor: '#4acb7a', fillOpacity: 0.35 }) : null;
+    editMap.setCenter(editCandidate || { lat: -32.8, lng: -56.2 });
+    editMap.setZoom(editCandidate ? 13 : 6);
+    document.querySelector('#edit-pin-status').textContent = editCandidate ? 'Punto marcado. Podés moverlo tocando el mapa.' : 'Tocá el mapa para elegir el punto.';
+    maps.event.trigger(editMap, 'resize');
+  } catch (error) { document.querySelector('#edit-pin-status').textContent = error.message; }
+}));
+document.querySelector('#edit-pin-close').addEventListener('click', () => { document.querySelector('#edit-pin-panel').hidden = true; editPinTarget = null; });
+document.querySelector('#edit-pin-use').addEventListener('click', () => {
+  if (!editPinTarget || !editCandidate) return;
+  editPins[editPinTarget] = editCandidate;
+  fields[editPinTarget].dataset.placeId = '';
+  document.querySelector('#edit-pin-panel').hidden = true;
+  editStatus.textContent = 'Punto marcado. Guardá los cambios para recalcular.';
+  editPinTarget = null;
+});
+
 for (const input of [fields.origin, fields.destination, fields.return]) {
   const suggestions = input.nextElementSibling;
   let timer;
   let controller;
   input.addEventListener('input', () => {
     input.dataset.placeId = '';
+    const name = input === fields.origin ? 'origin' : input === fields.destination ? 'destination' : 'return';
+    editPins[name] = null;
     clearTimeout(timer);
     controller?.abort();
     suggestions.hidden = true;
@@ -242,6 +324,7 @@ for (const input of [fields.origin, fields.destination, fields.return]) {
           button.addEventListener('click', () => {
             input.value = match.label;
             input.dataset.placeId = match.id;
+            editPins[input === fields.origin ? 'origin' : input === fields.destination ? 'destination' : 'return'] = null;
             suggestions.hidden = true;
           });
           suggestions.append(button);
@@ -259,8 +342,8 @@ editForm.addEventListener('submit', async (event) => {
   const roundTrip = selectedRoundTrip();
   const wait = Number(fields.wait.value);
   const departure = Date.parse(`${fields.date.value}T${fields.time.value}:00-03:00`);
-  if (!fields.origin.dataset.placeId || !fields.destination.dataset.placeId || (roundTrip && fields.return.value.trim() && !fields.return.dataset.placeId)) {
-    editStatus.textContent = 'Elegí las direcciones de la lista para poder recalcular el viaje.'; return;
+  if (!fields.origin.value.trim() || !fields.destination.value.trim()) {
+    editStatus.textContent = 'Completá origen y destino.'; return;
   }
   if (!Number.isFinite(departure) || departure <= Date.now() || (roundTrip && (!Number.isInteger(wait) || wait < 0 || wait > 1380 || wait % 30))) {
     editStatus.textContent = 'Elegí una fecha futura y una espera en intervalos de 30 minutos.'; return;
@@ -275,13 +358,25 @@ editForm.addEventListener('submit', async (event) => {
       headers: { 'Content-Type': 'application/json', 'X-Public-Session': publicSession },
       body: JSON.stringify({ originAddress: fields.origin.value.trim(), destinationAddress: fields.destination.value.trim(),
         returnAddress: roundTrip && fields.return.value.trim() ? fields.return.value.trim() : undefined,
-        originId: fields.origin.dataset.placeId, destinationId: fields.destination.dataset.placeId,
-        returnId: roundTrip && fields.return.value.trim() ? fields.return.dataset.placeId : undefined,
+        originId: fields.origin.dataset.placeId || undefined, destinationId: fields.destination.dataset.placeId || undefined,
+        returnId: roundTrip && fields.return.value.trim() ? fields.return.dataset.placeId || undefined : undefined,
+        originPin: editPins.origin || undefined, destinationPin: editPins.destination || undefined,
+        returnPin: roundTrip && fields.return.value.trim() ? editPins.return || undefined : undefined,
+        contactEmail: document.querySelector('#edit-email').value.trim() || undefined,
+        contactPhone: document.querySelector('#edit-phone').value.trim() || undefined,
         departureDate: fields.date.value, departureTime: fields.time.value, roundTrip,
         waitMinutes: roundTrip ? wait + 60 : 0, revision: quote.revision }),
     });
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'No pudimos guardar los cambios.');
+    if (!response.ok) {
+      if (response.status === 422) {
+        document.querySelector('#edit-contact').hidden = false;
+        editStatus.textContent = result.error || 'Dejanos un correo o celular para recibir el precio manual.';
+        document.querySelector('#edit-contact').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+      }
+      throw new Error(result.error || 'No pudimos guardar los cambios.');
+    }
     render(result.data);
     actionStatus.textContent = 'Cambios guardados. Ya podés compartir la cotización actualizada.';
     view.scrollIntoView({ behavior: 'smooth', block: 'start' });
