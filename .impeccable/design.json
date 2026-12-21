@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-12T13:41:04Z",
+  "title": "Design System: PetWay",
+  "extensions": {
+    "colorMeta": {
+      "mint": {"role": "primary", "displayName": "Mint", "canonical": "#9ce6bd"},
+      "ink": {"role": "text", "displayName": "Deep green ink", "canonical": "#173b2a"},
+      "action": {"role": "action", "displayName": "Action green", "canonical": "#27664b"},
+      "paper": {"role": "background", "displayName": "Paper", "canonical": "#f8faf6"},
+      "mist": {"role": "surface", "displayName": "Mist", "canonical": "#e6f6ec"},
+      "line": {"role": "border", "displayName": "Sage line", "canonical": "#c8dfd0"}
+    },
+    "typographyMeta": {
+      "display": {"displayName": "Fredoka", "purpose": "Major headings and prominent actions"},
+      "body": {"displayName": "Nunito Sans", "purpose": "Reading copy, navigation, and forms"}
+    },
+    "shadows": [
+      {"name": "action-soft", "value": "0 10px 22px rgba(19,62,37,.16)", "purpose": "Hero action"},
+      {"name": "panel-soft", "value": "0 22px 45px rgba(23,59,42,.12)", "purpose": "Quote lookup panel"}
+    ],
+    "motion": [{"name": "action-hover", "value": "transform .2s ease", "purpose": "Subtle hover response; removed for reduced motion"}],
+    "breakpoints": [{"name": "mobile", "value": "620px"}, {"name": "compact-header", "value": "850px"}]
+  },
+  "components": [
+    {"name": "Primary Button", "kind": "button", "refersTo": "button-primary", "description": "Main quote action", "html": "<button class=\"ds-primary\">Cotizar viaje →</button>", "css": ".ds-primary{background:#27664b;color:#fff;border:0;border-radius:20px;padding:16px 27px;font:700 20px Fredoka,sans-serif}.ds-primary:hover{background:#1d503b}.ds-primary:focus-visible{outline:3px solid #173b2a;outline-offset:4px}"},
+    {"name": "Light Button", "kind": "button", "refersTo": "button-light", "description": "Closing section quote action", "html": "<button class=\"ds-light\">Cotizar viaje →</button>", "css": ".ds-light{background:#9ce6bd;color:#173b2a;border:0;border-radius:20px;padding:14px 27px;font:700 20px Fredoka,sans-serif}.ds-light:hover{background:#b8efcf}.ds-light:focus-visible{outline:3px solid #fff;outline-offset:4px}"},
+    {"name": "Text Input", "kind": "input", "description": "Quote lookup and trip form field", "html": "<label class=\"ds-label\">Código de cotización <input class=\"ds-input\" placeholder=\"A1B2C3D4E5F6\"></label>", "css": ".ds-label{display:grid;gap:12px;color:#173b2a;font:800 15px 'Nunito Sans',sans-serif}.ds-input{min-height:56px;border:1px solid #c8dfd0;border-radius:13px;padding:10px 14px;font:400 17px 'Nunito Sans',sans-serif}.ds-input:focus-visible{outline:3px solid #27664b;outline-offset:2px}"},
+    {"name": "Navigation Link", "kind": "nav", "description": "Section link in the main navigation", "html": "<a class=\"ds-nav\" href=\"#viajes\">Viajes</a>", "css": ".ds-nav{color:#173b2a;padding:12px 0;text-decoration:none;font:800 18px 'Nunito Sans',sans-serif}.ds-nav:hover{text-decoration:underline}.ds-nav:focus-visible{outline:3px solid #27664b;outline-offset:4px}"},
+    {"name": "FAQ Row", "kind": "custom", "description": "Expandable answer", "html": "<details class=\"ds-faq\"><summary>¿Cotizar reserva el viaje?</summary><p>No. Confirmamos disponibilidad luego.</p></details>", "css": ".ds-faq{border-top:1px solid #c8dfd0;color:#173b2a;font:400 17px 'Nunito Sans',sans-serif}.ds-faq summary{padding:27px 4px;cursor:pointer;font-weight:800}.ds-faq p{padding:0 4px 20px}.ds-faq summary:focus-visible{outline:3px solid #27664b;outline-offset:4px}"}
+  ],
+  "narrative": {
+    "northStar": "Ruta en claro",
+    "overview": "PetWay uses its existing illustrated logo, a real vehicle photograph, mint green, and a single route motif to make the journey tangible. The opening composition is image led; short copy and generous open space let the action stand out. Subsequent sections explain the process, care, and common questions with much quieter surfaces.",
+    "keyCharacteristics": ["Existing illustrated logo", "Real vehicle photograph", "Short copy and generous space", "Mint and deep green palette"],
+    "rules": [
+      {"name": "The One Journey Rule", "body": "Route decoration belongs to the hero. Information sections stay plain and readable.", "section": "overview"},
+      {"name": "The Breathing Room Rule", "body": "Each section carries one idea and ample space around it. Avoid filling an open area with extra claims or decorative cards.", "section": "layout"}
+    ],
+    "dos": ["Keep the existing PetWay logo and the mint and green palette.", "Use real service imagery and the route illustration only where it helps explain a journey.", "Preserve the distinction between getting a quote and reserving a trip.", "Leave enough open space that each message can be read at a glance."],
+    "donts": ["Invent testimonials, safety certifications, or claims about the vehicle.", "Add decorative cards to sections that work as open columns.", "Hide the primary quote action below the first viewport."]
+  }
+}

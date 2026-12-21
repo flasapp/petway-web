@@ -1,9 +1,9 @@
-const tripDialog = document.querySelector('#trip-dialog');
+const tripPage = document.querySelector('#trip-page');
 
-if (tripDialog) {
-  const dialogTitle = tripDialog.querySelector('#trip-dialog-title');
-  const dialogIntro = tripDialog.querySelector('.trip-dialog-head small');
-  const form = tripDialog.querySelector('#trip-form');
+if (tripPage) {
+  const pageTitle = tripPage.querySelector('#trip-page-title');
+  const pageIntro = tripPage.querySelector('.trip-dialog-head small');
+  const form = tripPage.querySelector('#trip-form');
   const origin = form.querySelector('#trip-origin');
   const destination = form.querySelector('#trip-destination');
   const departure = form.querySelector('#trip-departure');
@@ -25,25 +25,20 @@ if (tripDialog) {
   const locationRecovery = form.querySelector('[data-location-recovery]');
   const locationHeading = locationRecovery.querySelector('h3');
   const locationMessage = locationRecovery.querySelector('[data-location-message]');
-  const pinMapPanel = locationRecovery.querySelector('[data-pin-map-panel]');
-  const pinMapElement = pinMapPanel.querySelector('[data-pin-map]');
-  const pinInstructions = pinMapPanel.querySelector('[data-pin-instructions]');
-  const pinStatus = pinMapPanel.querySelector('[data-pin-status]');
-  const pinUse = pinMapPanel.querySelector('[data-pin-use]');
-  const pinClose = pinMapPanel.querySelector('[data-pin-close]');
-  const pinButtons = [...form.querySelectorAll('[data-pin-for]')];
-  const result = tripDialog.querySelector('[data-trip-result]');
-  const resultTitle = tripDialog.querySelector('[data-trip-result-title]');
-  const emailResult = tripDialog.querySelector('[data-email-result]');
-  const messagePreview = tripDialog.querySelector('[data-trip-message]');
-  const summary = tripDialog.querySelector('[data-trip-summary]');
-  const copyStatus = tripDialog.querySelector('[data-copy-status]');
-  const copyButton = tripDialog.querySelector('[data-trip-copy]');
-  const whatsappLink = tripDialog.querySelector('[data-trip-whatsapp]');
-  const quoteViewLink = tripDialog.querySelector('[data-quote-view]');
-  const editTripButton = tripDialog.querySelector('[data-trip-edit]');
-  const fuelResult = tripDialog.querySelector('[data-fuel-result]');
-  const routeMap = tripDialog.querySelector('[data-route-map]');
+  const locationIssues = Object.fromEntries([...locationRecovery.querySelectorAll('[data-location-issue]')]
+    .map((issue) => [issue.dataset.locationIssue, issue]));
+  const result = tripPage.querySelector('[data-trip-result]');
+  const resultTitle = tripPage.querySelector('[data-trip-result-title]');
+  const emailResult = tripPage.querySelector('[data-email-result]');
+  const messagePreview = tripPage.querySelector('[data-trip-message]');
+  const summary = tripPage.querySelector('[data-trip-summary]');
+  const copyStatus = tripPage.querySelector('[data-copy-status]');
+  const copyButton = tripPage.querySelector('[data-trip-copy]');
+  const whatsappLink = tripPage.querySelector('[data-trip-whatsapp]');
+  const quoteViewLink = tripPage.querySelector('[data-quote-view]');
+  const editTripButton = tripPage.querySelector('[data-trip-edit]');
+  const fuelResult = tripPage.querySelector('[data-fuel-result]');
+  const routeMap = tripPage.querySelector('[data-route-map]');
   const routeMapLink = routeMap.querySelector('[data-route-map-link]');
   const routeMapNote = routeMap.querySelector('[data-route-map-note]');
   const humanStatus = form.querySelector('[data-human-status]');
@@ -52,7 +47,6 @@ if (tripDialog) {
   const turnstileContainer = form.querySelector('[data-turnstile-widget]');
   const turnstileSiteKey = document.body.dataset.turnstileSiteKey;
   const backendApiUrl = document.body.dataset.backendApiUrl;
-  const mapsBrowserApiKey = document.body.dataset.mapsBrowserApiKey;
   const enableMap = document.body.dataset.enableMap === 'true';
   const enableMessage = document.body.dataset.enableMessage === 'true';
   messagePreview.hidden = !enableMessage;
@@ -81,9 +75,6 @@ if (tripDialog) {
       invalidatePreview();
     },
   });
-  let opener = null;
-  let dialogMotion = null;
-  let dialogClosing = false;
   const moneyFormatter = new Intl.NumberFormat('es-UY', { maximumFractionDigits: 0 });
   let estimateController = null;
   let registeredQuoteCode = null;
@@ -92,13 +83,7 @@ if (tripDialog) {
   let pendingReviewKey = null;
   let manualContactRequired = false;
   let draftIdempotencyKey = crypto.randomUUID();
-  const pinByStop = { origin: null, destination: null, return: null };
   const stopInputs = { origin, destination, return: returnInput };
-  let mapsPromise = null;
-  let pinMap = null;
-  let pinCircle = null;
-  let pinTarget = null;
-  let candidatePin = null;
   let activeLoader = null;
   const cancelPlaceSearches = [];
   function needsHumanCheck() {
@@ -112,7 +97,7 @@ if (tripDialog) {
     quoteButton.textContent = waiting ? 'Cotizando viaje…' : manualContactRequired ? 'Enviar consulta' : quoteButtonLabel;
     if (waiting) {
       waitingToQuoteTimer = setTimeout(() => {
-        requireHumanCheck('No pudimos preparar la cotización. Cerrá y volvé a abrir para reintentar.', false);
+        requireHumanCheck('No pudimos preparar la cotización. Recargá la página para reintentar.', false);
       }, 15000);
     }
   }
@@ -151,14 +136,14 @@ if (tripDialog) {
           const pendingInput = [...form.querySelectorAll('[data-place-input]')]
             .find((input) => input.value.trim().length >= 4 && !input.dataset.placeId);
           pendingInput?.dispatchEvent(new Event('input'));
-          if (waitingToQuote && tripDialog.open) {
+          if (waitingToQuote) {
             setWaitingToQuote(false);
             form.requestSubmit();
           }
         } catch (error) {
           const message = error instanceof TypeError
-            ? 'No se pudo conectar con el backend. Cerrá y volvé a abrir para reintentar.'
-            : 'No pudimos preparar la cotización. Cerrá y volvé a abrir para reintentar.';
+            ? 'No se pudo conectar con el backend. Recargá la página para reintentar.'
+            : 'No pudimos preparar la cotización. Recargá la página para reintentar.';
           requireHumanCheck(message, false);
         }
       },
@@ -170,7 +155,7 @@ if (tripDialog) {
     const script = document.createElement('script');
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
     script.async = true;
-    script.addEventListener('load', () => { if (tripDialog.open) renderHumanCheck(); });
+    script.addEventListener('load', renderHumanCheck);
     script.addEventListener('error', () => requireHumanCheck('No pudimos preparar la cotización. Podés consultar por WhatsApp.', false));
     document.head.append(script);
   }
@@ -218,7 +203,6 @@ if (tripDialog) {
             cancelSearch();
             input.value = match.label;
             input.dataset.placeId = match.id;
-            clearPinFor(input === origin ? 'origin' : input === destination ? 'destination' : 'return');
             invalidatePreview();
             showInputError(input, false);
             input.focus();
@@ -253,7 +237,6 @@ if (tripDialog) {
     };
     input.addEventListener('input', () => {
       delete input.dataset.placeId;
-      clearPinFor(input === origin ? 'origin' : input === destination ? 'destination' : 'return');
       invalidatePreview();
       queueSearch();
     });
@@ -280,8 +263,8 @@ if (tripDialog) {
   }
 
   function setResultHeading(showingResult) {
-    dialogTitle.textContent = showingResult ? 'Tu cotización' : 'Contanos el viaje';
-    dialogIntro.hidden = showingResult;
+    pageTitle.textContent = showingResult ? 'Tu cotización' : 'Contanos el viaje';
+    pageIntro.hidden = showingResult;
   }
 
   function showLoader() {
@@ -298,8 +281,8 @@ if (tripDialog) {
         <span class="trip-loader-pin trip-loader-pin-end"></span>
         <span class="trip-loader-road"><span class="trip-loader-trail" data-loader-trail></span></span>
         <span class="trip-loader-vehicle" data-loader-vehicle>
-          <img class="trip-loader-dog" src="assets/perro-sonriente-recorte.png" alt="">
-          <img class="trip-loader-truck" src="assets/camioneta-base.png" alt="">
+          <img class="trip-loader-dog" src="/assets/perro-sonriente-recorte.png" alt="">
+          <img class="trip-loader-truck" src="/assets/camioneta-base.png" alt="">
         </span>
       </div>
       <p class="trip-loader-message" data-loader-message>Iniciando el cálculo…</p>
@@ -505,16 +488,10 @@ if (tripDialog) {
     if (!manualContactRequired) contactError.hidden = true;
   }
 
-  function clearPinFor(name) {
-    pinByStop[name] = null;
-    const button = pinButtons.find((item) => item.dataset.pinFor === name);
-    if (button) button.textContent = 'Marcar ' + (name === 'origin' ? 'origen' : name === 'destination' ? 'destino' : 'final de vuelta') + ' en el mapa';
-  }
-
   function clearLocationFeedback() {
     locationRecovery.hidden = true;
-    pinMapPanel.hidden = true;
-    pinButtons.forEach((button) => { button.hidden = true; });
+    Object.values(locationIssues).forEach((issue) => { issue.hidden = true; });
+    Object.values(stopInputs).forEach((input) => input.setAttribute('aria-describedby', input.id + '-error'));
   }
 
   function invalidatePreview() {
@@ -530,106 +507,33 @@ if (tripDialog) {
     let unresolved = 0;
     for (const [name, input] of Object.entries(stopInputs)) {
       const stop = preview.stops?.[name];
-      const button = pinButtons.find((item) => item.dataset.pinFor === name);
+      const issue = locationIssues[name];
       if (!stop || stop.status === 'verified') {
-        if (button) button.hidden = true;
+        issue.hidden = true;
+        showInputError(input, false);
+        input.setAttribute('aria-describedby', input.id + '-error');
         continue;
       }
       unresolved += 1;
-      const message = form.querySelector('#' + input.id + '-error');
+      const message = issue.querySelector('[data-location-issue-message]');
       message.textContent = stop.status === 'ambiguous'
-        ? 'Encontramos varios lugares posibles para ' + labels[name] + '. Elegí una sugerencia, corregí el texto o marcá un punto.'
+        ? 'Encontramos varios lugares posibles para ' + labels[name] + '. Elegí una sugerencia o corregí el texto.'
         : stop.status === 'service_error'
-          ? 'No pudimos verificar ' + labels[name] + ' ahora. Podés marcar un punto o pedir revisión manual.'
-          : 'No encontramos ' + labels[name] + '. Corregí el texto, elegí una sugerencia o marcá un punto.';
-      showInputError(input, true);
-      if (button) button.hidden = false;
+          ? 'No pudimos verificar ' + labels[name] + ' ahora. Intentá de nuevo o pedí revisión manual.'
+          : 'No encontramos ' + labels[name] + '. Corregí el texto o elegí una sugerencia.';
+      issue.hidden = false;
+      form.querySelector('#' + input.id + '-error').hidden = true;
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', message.id);
     }
     locationRecovery.hidden = false;
     locationHeading.textContent = unresolved ? 'Necesitamos ubicar mejor el recorrido' : 'Vamos a revisar el precio';
     locationMessage.textContent = unresolved
-      ? 'Podés corregir los puntos indicados, marcarlos en el mapa o enviarnos el viaje para calcularlo manualmente.'
+      ? 'Podés corregir los puntos indicados o enviarnos el viaje para calcularlo manualmente.'
       : preview.pricing?.note || 'Este viaje requiere una cotización manual.';
     manualContactRequired = true;
     syncContactFields();
   }
-
-  function loadMaps() {
-    if (window.google?.maps?.Map) return Promise.resolve(window.google.maps);
-    if (!mapsBrowserApiKey || mapsBrowserApiKey.startsWith('__')) {
-      return Promise.reject(new Error('El mapa no está disponible ahora. Podés pedir la cotización manual.'));
-    }
-    if (mapsPromise) return mapsPromise;
-    mapsPromise = new Promise((resolve, reject) => {
-      const callback = 'petwayPinMapReady';
-      const script = document.createElement('script');
-      let finished = false;
-      const finish = (error) => {
-        if (finished) return;
-        finished = true;
-        clearTimeout(timer);
-        delete window[callback];
-        if (error) reject(error);
-        else resolve(window.google.maps);
-      };
-      const timer = setTimeout(() => finish(new Error('El mapa tardó demasiado. Podés pedir la cotización manual.')), 15000);
-      window[callback] = () => finish();
-      script.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(mapsBrowserApiKey) + '&v=weekly&loading=async&callback=' + callback;
-      script.async = true;
-      script.onerror = () => finish(new Error('No pudimos abrir el mapa. Podés pedir la cotización manual.'));
-      document.head.append(script);
-    }).catch((error) => { mapsPromise = null; throw error; });
-    return mapsPromise;
-  }
-
-  async function openPinMap(name) {
-    pinTarget = name;
-    candidatePin = pinByStop[name];
-    pinMapPanel.hidden = false;
-    pinUse.disabled = !candidatePin;
-    pinInstructions.textContent = 'Marcá en el mapa el ' + (name === 'origin' ? 'origen' : name === 'destination' ? 'destino' : 'final de la vuelta') + ' del viaje.';
-    pinStatus.textContent = 'Cargando mapa…';
-    try {
-      const maps = await loadMaps();
-      if (pinTarget !== name || pinMapPanel.hidden) return;
-      if (!pinMap) {
-        pinMap = new maps.Map(pinMapElement, { center: { lat: -32.8, lng: -56.2 }, zoom: 6, mapTypeControl: false, streetViewControl: false, fullscreenControl: true });
-        pinMap.addListener('click', (event) => {
-          candidatePin = { lat: event.latLng.lat(), lng: event.latLng.lng() };
-          pinUse.disabled = false;
-          pinStatus.textContent = 'Punto marcado. Elegí “Usar este punto” para continuar.';
-          if (pinCircle) pinCircle.setMap(null);
-          pinCircle = new maps.Circle({ map: pinMap, center: candidatePin, radius: 130, strokeColor: '#27664b', fillColor: '#4acb7a', fillOpacity: 0.35 });
-        });
-      }
-      if (candidatePin) {
-        pinMap.setCenter(candidatePin);
-        pinMap.setZoom(13);
-        if (pinCircle) pinCircle.setMap(null);
-        pinCircle = new maps.Circle({ map: pinMap, center: candidatePin, radius: 130, strokeColor: '#27664b', fillColor: '#4acb7a', fillOpacity: 0.35 });
-      } else if (pinCircle) {
-        pinCircle.setMap(null);
-        pinCircle = null;
-      }
-      pinStatus.textContent = candidatePin ? 'Punto marcado. Podés moverlo tocando el mapa.' : 'Tocá el mapa para elegir el punto.';
-      maps.event.trigger(pinMap, 'resize');
-    } catch (error) {
-      pinStatus.textContent = error.message;
-    }
-  }
-
-  pinButtons.forEach((button) => button.addEventListener('click', () => { void openPinMap(button.dataset.pinFor); }));
-  pinClose.addEventListener('click', () => { pinMapPanel.hidden = true; pinTarget = null; });
-  pinUse.addEventListener('click', () => {
-    if (!pinTarget || !candidatePin) return;
-    pinByStop[pinTarget] = candidatePin;
-    const input = stopInputs[pinTarget];
-    delete input.dataset.placeId;
-    showInputError(input, false);
-    invalidatePreview();
-    pinTarget = null;
-    input.focus();
-  });
 
   function resetForm() {
     stopEstimate();
@@ -657,7 +561,6 @@ if (tripDialog) {
     contactIntro.hidden = true;
     contactError.hidden = true;
     emailInput.required = false;
-    for (const name of Object.keys(pinByStop)) clearPinFor(name);
     clearLocationFeedback();
     previewCache = null;
     pendingReviewKey = null;
@@ -687,92 +590,8 @@ if (tripDialog) {
     }
   }
 
-  function buttonToDialogTransform() {
-    const buttonRect = opener?.getBoundingClientRect();
-    const dialogRect = tripDialog.getBoundingClientRect();
-    if (!buttonRect?.width || !dialogRect.width) return 'scale(.9)';
-    const x = buttonRect.left + buttonRect.width / 2 - dialogRect.left - dialogRect.width / 2;
-    const y = buttonRect.top + buttonRect.height / 2 - dialogRect.top - dialogRect.height / 2;
-    const scale = Math.max(.24, Math.min(.55, buttonRect.width / dialogRect.width));
-    return `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
-  }
-
-  function prefersReducedDialogMotion() {
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }
-
-  function animateDialog(keyframes, duration, easing) {
-    if (!tripDialog.animate) return Promise.resolve();
-    tripDialog.style.willChange = 'transform, opacity';
-    const motion = tripDialog.animate(keyframes, { duration, easing, fill: 'both' });
-    dialogMotion = motion;
-    return motion.finished.catch(() => {}).finally(() => {
-      if (dialogMotion === motion) {
-        motion.cancel();
-        dialogMotion = null;
-        tripDialog.style.willChange = '';
-      }
-    });
-  }
-
-  function closeTripDialog() {
-    if (!tripDialog.open || dialogClosing) return;
-    dialogClosing = true;
-    const reducedMotion = prefersReducedDialogMotion();
-    const currentTransform = getComputedStyle(tripDialog).transform;
-    const currentOpacity = getComputedStyle(tripDialog).opacity;
-    dialogMotion?.cancel();
-    tripDialog.classList.add('is-closing');
-    const keyframes = reducedMotion
-      ? [{ opacity: currentOpacity }, { opacity: 0 }]
-      : [
-        { transform: currentTransform, opacity: currentOpacity },
-        { transform: buttonToDialogTransform(), opacity: 0 },
-      ];
-    animateDialog(keyframes, reducedMotion ? 130 : 230, 'cubic-bezier(.4, 0, 1, 1)')
-      .then(() => { if (tripDialog.open) tripDialog.close(); });
-  }
-
-  document.querySelectorAll('[data-trip-open]').forEach((button) => {
-    button.addEventListener('click', () => {
-      opener = button;
-      resetForm();
-      tripDialog.showModal();
-      renderHumanCheck();
-      const reducedMotion = prefersReducedDialogMotion();
-      const keyframes = reducedMotion
-        ? [{ opacity: 0 }, { opacity: 1 }]
-        : [
-          { transform: buttonToDialogTransform(), opacity: 0 },
-          { transform: 'translate3d(0, 0, 0) scale(1)', opacity: 1 },
-        ];
-      animateDialog(keyframes, reducedMotion ? 170 : 480, 'cubic-bezier(.16, 1, .3, 1)');
-      origin.focus({ preventScroll: true });
-    });
-  });
-  if (window.location.hash === '#cotizar') {
-    document.querySelector('[data-trip-open]')?.click();
-  }
-
-  tripDialog.querySelector('[data-trip-close]').addEventListener('click', closeTripDialog);
-  tripDialog.addEventListener('click', (event) => {
-    if (event.target === tripDialog) closeTripDialog();
-  });
-  tripDialog.addEventListener('cancel', (event) => {
-    event.preventDefault();
-    closeTripDialog();
-  });
-  tripDialog.addEventListener('close', () => {
-    dialogMotion?.cancel();
-    dialogMotion = null;
-    dialogClosing = false;
-    tripDialog.classList.remove('is-closing');
-    tripDialog.style.willChange = '';
-    stopEstimate();
-    setWaitingToQuote(false);
-    cancelPlaceSearches.forEach((cancel) => cancel());
-    opener?.focus();
-  });
+  resetForm();
+  renderHumanCheck();
 
   roundTripChoices.forEach((choice) => {
     choice.addEventListener('change', () => {
@@ -864,9 +683,6 @@ if (tripDialog) {
       originId: origin.dataset.placeId || undefined,
       destinationId: destination.dataset.placeId || undefined,
       returnId: roundTrip.value === 'yes' && returnOther.checked ? returnInput.dataset.placeId || undefined : undefined,
-      originPin: pinByStop.origin || undefined,
-      destinationPin: pinByStop.destination || undefined,
-      returnPin: roundTrip.value === 'yes' && returnOther.checked ? pinByStop.return || undefined : undefined,
       departureDate: flatpickr.formatDate(selectedDeparture, 'Y-m-d'),
       departureTime: flatpickr.formatDate(selectedDeparture, 'H:i'),
       roundTrip: roundTrip.value === 'yes',
@@ -1002,7 +818,7 @@ if (tripDialog) {
       emailResult.textContent = !emailOptIn.checked ? '' : quote.email_sent
         ? `Te enviamos la cotización a ${requestedEmail}.`
         : 'La cotización quedó creada, pero no pudimos enviar el mail. Podés abrirla desde el enlace de abajo.';
-      quoteViewLink.href = `cotizacion.html?codigo=${encodeURIComponent(quote.code)}`;
+      quoteViewLink.href = `/cotizacion.html?codigo=${encodeURIComponent(quote.code)}`;
       await loader.finish(controller.signal);
       if (!controller.signal.aborted) {
         const estimate = quote.estimate || { roundTrip: roundTrip.value === 'yes', wait: { requestedMinutes: roundTrip.value === 'yes' ? waitMinutes : 0 }, sale: null };
@@ -1054,9 +870,9 @@ if (tripDialog) {
       if (input.value.trim()) showInputError(input, false);
     });
   });
-  tripDialog.querySelector('[data-trip-edit]').addEventListener('click', () => {
+  tripPage.querySelector('[data-trip-edit]').addEventListener('click', () => {
     if (registeredQuoteCode && registeredQuotePending) {
-      window.location.href = 'cotizacion.html?codigo=' + encodeURIComponent(registeredQuoteCode) + '#editar';
+      window.location.href = '/cotizacion.html?codigo=' + encodeURIComponent(registeredQuoteCode) + '#editar';
       return;
     }
     stopEstimate();

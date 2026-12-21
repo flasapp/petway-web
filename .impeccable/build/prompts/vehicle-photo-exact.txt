@@ -1,0 +1,1 @@
+Existing PetWay vehicle photograph from public/assets/vehiculo-petway-editado.jpg, sourced from docs/04-marca/activos/fotografias/vehiculo-editado-01.png. Resized only for display. No generative edit; the street background was edited in the original asset and is not identified as a real location.

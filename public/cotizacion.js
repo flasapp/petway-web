@@ -1,7 +1,6 @@
 const api = document.body.dataset.backendApiUrl;
 const siteKey = document.body.dataset.turnstileSiteKey;
 const whatsappNumber = document.body.dataset.whatsappNumber;
-const mapsKey = document.body.dataset.mapsBrowserApiKey;
 const lookupForm = document.querySelector('#lookup-form');
 const codeInput = document.querySelector('#quote-code');
 const lookupStatus = document.querySelector('#lookup-status');
@@ -28,13 +27,6 @@ let quote = null;
 let publicSession = null;
 let sessionExpires = 0;
 let challengePromise = null;
-const editPins = { origin: null, destination: null, return: null };
-let editPinTarget = null;
-let editCandidate = null;
-let editMap = null;
-let editCircle = null;
-let mapLoadPromise = null;
-
 function setText(selector, value) { document.querySelector(selector).textContent = value || ''; }
 function localParts(value) {
   const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Montevideo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date(value));
@@ -44,6 +36,15 @@ function localParts(value) {
 function formattedDate(value) { return dateTime.format(new Date(value)); }
 function shareUrl() { return new URL(`cotizacion.html?codigo=${encodeURIComponent(quote.code)}`, location.href).href; }
 function selectedRoundTrip() { return editForm.querySelector('input[name="round-trip"]:checked').value === 'yes'; }
+function routeEmbedUrl(data) {
+  const origin = String(data.origin_address || '').trim();
+  const destination = String(data.destination_address || '').trim();
+  if (!origin || !destination) return null;
+  const end = data.round_trip ? `${destination} to:${data.return_address || origin}` : destination;
+  const params = new URLSearchParams({ f: 'd', source: 's_d', saddr: origin,
+    daddr: end, dirflg: 'd', hl: 'es', gl: 'uy', output: 'embed' });
+  return `https://maps.google.com/maps?${params}`;
+}
 
 function render(data) {
   quote = data;
@@ -72,6 +73,12 @@ function render(data) {
   const follower = document.querySelector('#follower-offer');
   follower.hidden = !priced || data.follower_price_uyu === null;
   if (!follower.hidden) setText('#follower-text', formatMoney(Number(data.follower_price_uyu)));
+  const routeMap = document.querySelector('#route-map');
+  const routeMapFrame = document.querySelector('#route-map-frame');
+  const embedUrl = routeEmbedUrl(data);
+  routeMap.hidden = !embedUrl;
+  if (embedUrl) routeMapFrame.src = embedUrl;
+  else routeMapFrame.removeAttribute('src');
   const map = document.querySelector('#map-link');
   map.hidden = !data.map_url;
   if (data.map_url) map.href = data.map_url; else map.removeAttribute('href');
@@ -199,9 +206,6 @@ function fillEditForm() {
   fields.destination.dataset.placeId = quote.destination_place_id || '';
   fields.return.value = quote.return_address && quote.return_address !== quote.origin_address ? quote.return_address : '';
   fields.return.dataset.placeId = quote.return_place_id || '';
-  editPins.origin = quote.origin_pin || null;
-  editPins.destination = quote.destination_pin || null;
-  editPins.return = quote.return_pin || null;
   document.querySelector('#edit-contact').hidden = true;
   document.querySelector('#edit-email').value = '';
   document.querySelector('#edit-phone').value = '';
@@ -234,77 +238,12 @@ document.querySelector('#edit-button').addEventListener('click', async () => {
 });
 document.querySelector('#cancel-edit').addEventListener('click', () => { editSection.hidden = true; editStatus.textContent = ''; document.querySelector('#edit-button').focus(); });
 
-function loadEditMap() {
-  if (window.google?.maps?.Map) return Promise.resolve(window.google.maps);
-  if (!mapsKey || mapsKey.startsWith('__')) return Promise.reject(new Error('El mapa no está disponible. Podés escribir la ubicación.'));
-  if (mapLoadPromise) return mapLoadPromise;
-  mapLoadPromise = new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    const callback = 'petwayEditMapReady';
-    let finished = false;
-    const done = (error) => {
-      if (finished) return;
-      finished = true;
-      clearTimeout(timer);
-      delete window[callback];
-      if (error) reject(error); else resolve(window.google.maps);
-    };
-    const timer = setTimeout(() => done(new Error('El mapa tardó demasiado. Podés escribir la ubicación.')), 15000);
-    window[callback] = () => done();
-    script.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(mapsKey) + '&v=weekly&loading=async&callback=' + callback;
-    script.async = true;
-    script.onerror = () => done(new Error('No pudimos abrir el mapa. Podés escribir la ubicación.'));
-    document.head.append(script);
-  }).catch((error) => { mapLoadPromise = null; throw error; });
-  return mapLoadPromise;
-}
-
-document.querySelectorAll('[data-edit-pin]').forEach((button) => button.addEventListener('click', async () => {
-  editPinTarget = button.dataset.editPin;
-  editCandidate = editPins[editPinTarget];
-  const panel = document.querySelector('#edit-pin-panel');
-  panel.hidden = false;
-  document.querySelector('#edit-pin-use').disabled = !editCandidate;
-  document.querySelector('#edit-pin-status').textContent = 'Cargando mapa…';
-  try {
-    const maps = await loadEditMap();
-    if (panel.hidden || editPinTarget !== button.dataset.editPin) return;
-    if (!editMap) {
-      editMap = new maps.Map(document.querySelector('#edit-pin-map'), { center: { lat: -32.8, lng: -56.2 }, zoom: 6, mapTypeControl: false, streetViewControl: false });
-      editMap.addListener('click', (event) => {
-        editCandidate = { lat: event.latLng.lat(), lng: event.latLng.lng() };
-        document.querySelector('#edit-pin-use').disabled = false;
-        document.querySelector('#edit-pin-status').textContent = 'Punto marcado.';
-        if (editCircle) editCircle.setMap(null);
-        editCircle = new maps.Circle({ map: editMap, center: editCandidate, radius: 130, strokeColor: '#27664b', fillColor: '#4acb7a', fillOpacity: 0.35 });
-      });
-    }
-    if (editCircle) editCircle.setMap(null);
-    editCircle = editCandidate ? new maps.Circle({ map: editMap, center: editCandidate, radius: 130, strokeColor: '#27664b', fillColor: '#4acb7a', fillOpacity: 0.35 }) : null;
-    editMap.setCenter(editCandidate || { lat: -32.8, lng: -56.2 });
-    editMap.setZoom(editCandidate ? 13 : 6);
-    document.querySelector('#edit-pin-status').textContent = editCandidate ? 'Punto marcado. Podés moverlo tocando el mapa.' : 'Tocá el mapa para elegir el punto.';
-    maps.event.trigger(editMap, 'resize');
-  } catch (error) { document.querySelector('#edit-pin-status').textContent = error.message; }
-}));
-document.querySelector('#edit-pin-close').addEventListener('click', () => { document.querySelector('#edit-pin-panel').hidden = true; editPinTarget = null; });
-document.querySelector('#edit-pin-use').addEventListener('click', () => {
-  if (!editPinTarget || !editCandidate) return;
-  editPins[editPinTarget] = editCandidate;
-  fields[editPinTarget].dataset.placeId = '';
-  document.querySelector('#edit-pin-panel').hidden = true;
-  editStatus.textContent = 'Punto marcado. Guardá los cambios para recalcular.';
-  editPinTarget = null;
-});
-
 for (const input of [fields.origin, fields.destination, fields.return]) {
   const suggestions = input.nextElementSibling;
   let timer;
   let controller;
   input.addEventListener('input', () => {
     input.dataset.placeId = '';
-    const name = input === fields.origin ? 'origin' : input === fields.destination ? 'destination' : 'return';
-    editPins[name] = null;
     clearTimeout(timer);
     controller?.abort();
     suggestions.hidden = true;
@@ -324,7 +263,6 @@ for (const input of [fields.origin, fields.destination, fields.return]) {
           button.addEventListener('click', () => {
             input.value = match.label;
             input.dataset.placeId = match.id;
-            editPins[input === fields.origin ? 'origin' : input === fields.destination ? 'destination' : 'return'] = null;
             suggestions.hidden = true;
           });
           suggestions.append(button);
@@ -360,8 +298,6 @@ editForm.addEventListener('submit', async (event) => {
         returnAddress: roundTrip && fields.return.value.trim() ? fields.return.value.trim() : undefined,
         originId: fields.origin.dataset.placeId || undefined, destinationId: fields.destination.dataset.placeId || undefined,
         returnId: roundTrip && fields.return.value.trim() ? fields.return.dataset.placeId || undefined : undefined,
-        originPin: editPins.origin || undefined, destinationPin: editPins.destination || undefined,
-        returnPin: roundTrip && fields.return.value.trim() ? editPins.return || undefined : undefined,
         contactEmail: document.querySelector('#edit-email').value.trim() || undefined,
         contactPhone: document.querySelector('#edit-phone').value.trim() || undefined,
         departureDate: fields.date.value, departureTime: fields.time.value, roundTrip,

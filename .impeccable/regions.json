@@ -1,0 +1,194 @@
+{
+  "regions": [
+    {
+      "id": "brand",
+      "kind": "image",
+      "pixelBox": {
+        "x": 75,
+        "y": 20,
+        "w": 365,
+        "h": 90
+      },
+      "note": "Existing PetWay truck, dog and cat logo"
+    },
+    {
+      "id": "nav-viajes",
+      "kind": "text",
+      "pixelBox": {
+        "x": 550,
+        "y": 47,
+        "w": 85,
+        "h": 45
+      },
+      "note": "Viajes navigation label with active underline"
+    },
+    {
+      "id": "nav-cuidado",
+      "kind": "text",
+      "pixelBox": {
+        "x": 686,
+        "y": 46,
+        "w": 201,
+        "h": 42
+      },
+      "note": "Nuestro cuidado navigation label"
+    },
+    {
+      "id": "nav-proceso",
+      "kind": "text",
+      "pixelBox": {
+        "x": 924,
+        "y": 47,
+        "w": 204,
+        "h": 43
+      },
+      "note": "Cómo funciona navigation label"
+    },
+    {
+      "id": "nav-preguntas",
+      "kind": "text",
+      "pixelBox": {
+        "x": 1143,
+        "y": 48,
+        "w": 150,
+        "h": 42
+      },
+      "note": "Preguntas navigation label"
+    },
+    {
+      "id": "quote-lookup",
+      "kind": "control",
+      "pixelBox": {
+        "x": 1295,
+        "y": 34,
+        "w": 264,
+        "h": 63
+      },
+      "note": "Outlined rounded Ver mi cotización header button"
+    },
+    {
+      "id": "heading-bursts",
+      "kind": "plate",
+      "pixelBox": {
+        "x": 22,
+        "y": 130,
+        "w": 100,
+        "h": 76
+      },
+      "note": "Three short dark-green hand-drawn accent strokes left of headline"
+    },
+    {
+      "id": "hero-title",
+      "kind": "text",
+      "pixelBox": {
+        "x": 77,
+        "y": 169,
+        "w": 889,
+        "h": 163
+      },
+      "note": "Two-line bold rounded dark-green headline announcing pet transport in Montevideo and interior"
+    },
+    {
+      "id": "hero-copy",
+      "kind": "text",
+      "pixelBox": {
+        "x": 77,
+        "y": 350,
+        "w": 651,
+        "h": 108
+      },
+      "note": "Concise service description, fewer words than reference as requested by user"
+    },
+    {
+      "id": "main-cta",
+      "kind": "control",
+      "pixelBox": {
+        "x": 67,
+        "y": 489,
+        "w": 496,
+        "h": 110
+      },
+      "note": "Large dark green rounded Cotizar viaje button with small calendar icon and arrow"
+    },
+    {
+      "id": "quote-note",
+      "kind": "text",
+      "pixelBox": {
+        "x": 85,
+        "y": 606,
+        "w": 405,
+        "h": 42
+      },
+      "note": "Cotizar no reserva el viaje helper note"
+    },
+    {
+      "id": "vehicle-photo",
+      "kind": "image",
+      "pixelBox": {
+        "x": 570,
+        "y": 350,
+        "w": 1000,
+        "h": 520
+      },
+      "bleed": true,
+      "note": "Actual own silver PetWay vehicle photograph, feathered into mint field at top and left"
+    },
+    {
+      "id": "top-route",
+      "kind": "plate",
+      "pixelBox": {
+        "x": 927,
+        "y": 142,
+        "w": 638,
+        "h": 245
+      },
+      "note": "Dotted route and two green wayfinding pins, with simple Montevideo and interior symbols, regenerated without readable text"
+    },
+    {
+      "id": "route-montevideo",
+      "kind": "text",
+      "pixelBox": {
+        "x": 1034,
+        "y": 290,
+        "w": 170,
+        "h": 40
+      },
+      "note": "Montevideo label over route pin"
+    },
+    {
+      "id": "route-interior",
+      "kind": "text",
+      "pixelBox": {
+        "x": 1393,
+        "y": 155,
+        "w": 151,
+        "h": 52
+      },
+      "note": "Interior de Uruguay label over route pin"
+    },
+    {
+      "id": "lower-road",
+      "kind": "plate",
+      "pixelBox": {
+        "x": 0,
+        "y": 683,
+        "w": 1585,
+        "h": 270
+      },
+      "bleed": true,
+      "note": "Sweeping thick green road with dashed white center line and paw pin, transparent around it"
+    },
+    {
+      "id": "next-title",
+      "kind": "text",
+      "pixelBox": {
+        "x": 70,
+        "y": 833,
+        "w": 492,
+        "h": 52
+      },
+      "note": "Así coordinamos tu viaje heading on warm off-white next section"
+    }
+  ],
+  "allowUncovered": true
+}

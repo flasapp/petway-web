@@ -9,6 +9,7 @@ const root = resolve(fileURLToPath(new URL('../public/', import.meta.url)));
 const config = readConfig(process.env);
 const host = process.env.HOST || '127.0.0.1';
 const servicePages = new Map([
+  ['/cotizador', '/cotizador.html'],
   ['/traslados-de-mascotas-montevideo/', '/traslados-de-mascotas-montevideo.html'],
   ['/traslados-de-mascotas-interior/', '/traslados-de-mascotas-interior.html'],
 ]);
@@ -36,7 +37,8 @@ createServer(async (request, response) => {
   const requestedPath = pathname;
   if (pathname === '/index.html') pathname = '/';
   for (const [canonicalPath, sourcePath] of servicePages) {
-    if (pathname === sourcePath || pathname === canonicalPath.slice(0, -1)) {
+    const alias = canonicalPath.endsWith('/') ? canonicalPath.slice(0, -1) : `${canonicalPath}/`;
+    if (pathname === sourcePath || pathname === alias) {
       pathname = canonicalPath;
       break;
     }
@@ -63,13 +65,13 @@ createServer(async (request, response) => {
   }
 
   try {
-    const content = (file === resolve(root, 'index.html') || file === resolve(root, 'cotizacion.html'))
+    const content = (file === resolve(root, 'index.html') || file === resolve(root, 'cotizacion.html')
+      || file === resolve(root, 'cotizador.html'))
       ? (await readFile(file, 'utf8'))
         .replace('__WHATSAPP_NUMBER__', config.whatsappNumber)
         .replace('__ENABLE_MAP__', String(config.enableMap))
         .replace('__ENABLE_MESSAGE__', String(config.enableMessage))
         .replace('__TURNSTILE_SITE_KEY__', config.turnstileSiteKey || '')
-        .replace('__MAPS_BROWSER_API_KEY__', config.mapsBrowserApiKey || '')
         .replace('__BACKEND_API_URL__', config.backendApiUrl)
       : await readFile(file);
     response.writeHead(200, {

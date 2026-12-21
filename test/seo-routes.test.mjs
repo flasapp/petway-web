@@ -60,6 +60,17 @@ test('serves canonical pages and redirects former domains without losing quote c
   assert.equal(home.status, 200);
   assert.match(home.body, /rel="canonical" href="https:\/\/petway\.uy\/"/);
   assert.match(home.body, /assets\/perro-gato-conceptual-da7645b5\.webp/);
+  assert.match(home.body, /href="\/cotizador"/);
+  assert.doesNotMatch(home.body, /<dialog/);
+
+  const estimator = await get(port, '/cotizador');
+  assert.equal(estimator.status, 200);
+  assert.match(estimator.body, /rel="canonical" href="https:\/\/petway\.uy\/cotizador"/);
+  assert.match(estimator.body, /id="trip-form"/);
+  assert.match(estimator.body, /https:\/\/api\.example\.com\/api\/v1/);
+  assert.doesNotMatch(estimator.body, /data-pin-for|data-pin-map|MAPS_BROWSER_API_KEY/);
+  assert.equal((await get(port, '/cotizador/')).headers.location, '/cotizador');
+  assert.equal((await get(port, '/cotizador.html')).headers.location, '/cotizador');
 
   for (const slug of ['montevideo', 'interior']) {
     const path = `/traslados-de-mascotas-${slug}/`;
@@ -74,6 +85,7 @@ test('serves canonical pages and redirects former domains without losing quote c
   assert.equal(sitemap.status, 200);
   assert.doesNotMatch(sitemap.body, /flasap/);
   assert.match(sitemap.body, /https:\/\/petway\.uy\/traslados-de-mascotas-interior\//);
+  assert.match(sitemap.body, /https:\/\/petway\.uy\/cotizador/);
   const robots = await get(port, '/robots.txt');
   assert.match(robots.body, /Sitemap: https:\/\/petway\.uy\/sitemap\.xml/);
   for (const html of [home.body, ...await Promise.all(['montevideo', 'interior'].map(async (slug) =>

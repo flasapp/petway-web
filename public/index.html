@@ -50,14 +50,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="vendor/flatpickr/flatpickr.min.css" />
-    <link rel="stylesheet" href="styles.css?v=20261211h" />
+    <link rel="stylesheet" href="styles.css?v=20261221b" />
     <script src="script.js?v=20261211g" defer></script>
     <script src="vendor/flatpickr/flatpickr.min.js" defer></script>
     <script src="vendor/flatpickr/es.js" defer></script>
-    <script src="trip-form.js?v=20261220a" defer></script>
     <script src="route-animation.js" defer></script>
   </head>
-  <body data-whatsapp-number="__WHATSAPP_NUMBER__" data-enable-map="__ENABLE_MAP__" data-enable-message="__ENABLE_MESSAGE__" data-turnstile-site-key="__TURNSTILE_SITE_KEY__" data-backend-api-url="__BACKEND_API_URL__" data-maps-browser-api-key="__MAPS_BROWSER_API_KEY__">
+  <body data-whatsapp-number="__WHATSAPP_NUMBER__" data-enable-map="__ENABLE_MAP__" data-enable-message="__ENABLE_MESSAGE__">
     <a class="skip-link" href="#contenido">Ir al contenido</a>
     <header class="site-header" id="inicio">
       <div class="header-inner wrap">
@@ -95,7 +94,7 @@
           <div class="hero-steps" data-hero-steps hidden>
             <p class="hero-step-text" data-hero-step-text aria-hidden="true"><span class="hero-step-item"><span class="hero-step-number">01</span><span class="hero-step-label">¿Desde dónde?</span></span></p>
           </div>
-          <button class="button button-large" type="button" data-trip-open>Cotizar viaje</button>
+          <a class="button button-large" href="/cotizador">Cotizar viaje</a>
           <div class="hero-facts" aria-label="Datos principales del servicio">
             <span>Montevideo e interior</span>
             <span>Hasta 2 perros y 2 gatos</span>
@@ -156,10 +155,10 @@
         </div>
         <div class="journey-grid">
           <article class="journey-card journey-primary">
-            <div class="journey-content"><h3>Montevideo</h3><p>Cotizá traslados dentro de Montevideo.</p><button class="text-action" type="button" data-trip-open>Cotizar viaje</button><a class="journey-detail-link" href="/traslados-de-mascotas-montevideo/">Conocer el servicio en Montevideo →</a></div>
+            <div class="journey-content"><h3>Montevideo</h3><p>Cotizá traslados dentro de Montevideo.</p><a class="text-action" href="/cotizador">Cotizar viaje</a><a class="journey-detail-link" href="/traslados-de-mascotas-montevideo/">Conocer el servicio en Montevideo →</a></div>
           </article>
           <article class="journey-card journey-secondary">
-            <div class="journey-content"><h3>Interior</h3><p>Cotizá viajes entre Montevideo y el interior. Si podemos verificar la ruta y sus peajes, verás el precio en la web.</p><button class="text-action" type="button" data-trip-open>Cotizar viaje</button><a class="journey-detail-link" href="/traslados-de-mascotas-interior/">Conocer los viajes al interior →</a></div>
+            <div class="journey-content"><h3>Interior</h3><p>Cotizá viajes entre Montevideo y el interior. Si podemos verificar la ruta y sus peajes, verás el precio en la web.</p><a class="text-action" href="/cotizador">Cotizar viaje</a><a class="journey-detail-link" href="/traslados-de-mascotas-interior/">Conocer los viajes al interior →</a></div>
           </article>
         </div>
       </section>
@@ -199,7 +198,7 @@
         <div class="coverage-inner wrap">
           <h2 id="coverage-title">También viajamos al interior. <span>Cotizá tu recorrido en la web.</span></h2>
           <p>Entre Montevideo y el interior, de ida o ida y vuelta. Si la ruta requiere revisión, te ayudamos a definir el precio.</p>
-          <button class="button button-large" type="button" data-trip-open>Cotizar viaje</button>
+          <a class="button button-large" href="/cotizador">Cotizar viaje</a>
         </div>
       </section>
 
@@ -223,7 +222,7 @@
           <h2 id="contact-title">¿A dónde viaja tu mascota?</h2>
           <p>Cotizá un traslado dentro de Montevideo o entre Montevideo y el interior.</p>
           <div class="contact-actions">
-            <button class="button button-light" type="button" data-trip-open>Cotizar viaje</button>
+            <a class="button button-light" href="/cotizador">Cotizar viaje</a>
             <button class="button button-contact-outline" type="button" data-whatsapp>Consultar por WhatsApp</button>
           </div>
           <p class="contact-channels">También podés escribirnos a <a href="mailto:petwayuy@gmail.com">petwayuy@gmail.com</a> o encontrarnos en Instagram como <a href="https://www.instagram.com/petway.uy/" target="_blank" rel="noopener noreferrer">@petway.uy</a>.</p>
@@ -241,132 +240,6 @@
       </div>
     </footer>
 
-    <dialog class="trip-dialog" id="trip-dialog" aria-labelledby="trip-dialog-title">
-      <div class="trip-dialog-head">
-        <div>
-          <h2 id="trip-dialog-title">Contanos el viaje</h2>
-          <small>Hasta 2 perros y 2 gatos incluidos.</small>
-        </div>
-        <button class="dialog-close" type="button" data-trip-close aria-label="Cerrar formulario"><span aria-hidden="true"></span></button>
-      </div>
 
-      <form id="trip-form" class="trip-form" novalidate>
-        <div data-turnstile-widget hidden></div>
-        <small data-human-status role="status" aria-live="polite" hidden></small>
-        <div class="trip-form-grid">
-          <div class="trip-field">
-            <label for="trip-origin">Dirección de origen</label>
-            <input id="trip-origin" name="origin" type="text" autocomplete="off" data-place-input aria-describedby="trip-origin-error" required />
-            <div class="trip-suggestions" data-suggestions hidden></div>
-            <small class="trip-error" id="trip-origin-error" hidden>Decinos desde dónde salen.</small>
-            <button class="trip-pin-button" type="button" data-pin-for="origin" hidden>Marcar origen en el mapa</button>
-          </div>
-          <div class="trip-field">
-            <label for="trip-destination">Dirección de destino</label>
-            <input id="trip-destination" name="destination" type="text" autocomplete="off" data-place-input aria-describedby="trip-destination-error" required />
-            <div class="trip-suggestions" data-suggestions hidden></div>
-            <small class="trip-error" id="trip-destination-error" hidden>Decinos a dónde van.</small>
-            <button class="trip-pin-button" type="button" data-pin-for="destination" hidden>Marcar destino en el mapa</button>
-          </div>
-          <div class="trip-field trip-date-field">
-            <label for="trip-departure">¿Cuándo saldrían?</label>
-            <input id="trip-departure" name="departure" type="text" placeholder="Elegí fecha y hora" autocomplete="off" aria-describedby="trip-departure-help trip-departure-error" required />
-            <small id="trip-departure-help">Elegí la fecha y la hora aproximada en intervalos de 30 minutos.</small>
-            <small class="trip-error" id="trip-departure-error" hidden>Elegí una fecha y hora de salida futuras, con minutos 00 o 30.</small>
-          </div>
-          <div class="trip-field trip-roundtrip-field">
-            <fieldset aria-describedby="trip-roundtrip-error">
-              <legend>¿Es ida y vuelta?</legend>
-              <div class="trip-choices">
-                <label><input type="radio" name="roundTrip" value="yes" /><span>Sí</span></label>
-                <label><input type="radio" name="roundTrip" value="no" /><span>No</span></label>
-              </div>
-              <small class="trip-error" id="trip-roundtrip-error" data-roundtrip-error hidden>Elegí si es ida y vuelta.</small>
-            </fieldset>
-          </div>
-          <div class="trip-field" data-wait-field hidden>
-            <label for="trip-wait">¿Cuántos minutos más de espera?</label>
-            <input id="trip-wait" name="wait" type="number" min="0" step="30" inputmode="numeric" value="0" aria-describedby="trip-wait-help trip-wait-error" />
-            <small id="trip-wait-help">60 minutos están incluidos. Si necesitás más, agregá tiempo de a 30 minutos. En Montevideo, la ida y la vuelta deben terminar el mismo día.</small>
-            <small class="trip-error" id="trip-wait-error" hidden>Indicá los minutos extra de a 30, desde 0.</small>
-          </div>
-          <div class="trip-field" data-return-choice hidden>
-            <label class="trip-check"><input id="trip-return-other" type="checkbox" /> La vuelta termina en otra dirección</label>
-          </div>
-          <div class="trip-field" data-return-field hidden>
-            <label for="trip-return">Destino final de la vuelta</label>
-            <input id="trip-return" name="return" type="text" autocomplete="off" data-place-input aria-describedby="trip-return-error" />
-            <div class="trip-suggestions" data-suggestions hidden></div>
-            <small class="trip-error" id="trip-return-error" hidden>Indicá el destino final de la vuelta.</small>
-            <button class="trip-pin-button" type="button" data-pin-for="return" hidden>Marcar final de vuelta en el mapa</button>
-          </div>
-        </div>
-        <section class="trip-location-recovery" data-location-recovery hidden aria-live="polite">
-          <h3>Necesitamos ubicar mejor el recorrido</h3>
-          <p data-location-message></p>
-          <div class="trip-pin-map-panel" data-pin-map-panel hidden>
-            <p data-pin-instructions></p>
-            <div class="trip-pin-map" data-pin-map role="application" aria-label="Mapa para marcar el punto del viaje"></div>
-            <p data-pin-status role="status" aria-live="polite">Tocá el mapa para elegir el punto.</p>
-            <div class="trip-pin-actions">
-              <button class="button" type="button" data-pin-use disabled>Usar este punto</button>
-              <button class="button button-light" type="button" data-pin-close>Cerrar mapa</button>
-            </div>
-          </div>
-        </section>
-        <div class="trip-instagram-offer">
-          <strong>10% de descuento para seguidores de PetWay</strong>
-          <p>Seguinos en <a href="https://www.instagram.com/petway.uy/" target="_blank" rel="noopener noreferrer">@petway.uy en Instagram</a>. Vas a ver el precio regular y el precio para seguidores en tu cotización. Confirmamos el descuento al coordinar por WhatsApp.</p>
-        </div>
-        <div class="trip-email-option">
-          <div class="trip-contact-intro" data-contact-intro hidden>
-            <h3>Te pasamos el precio luego de revisarlo</h3>
-            <p>Dejanos un correo o celular para enviarte la cotización.</p>
-          </div>
-          <div class="trip-contact-fields">
-            <div class="trip-field" data-email-field hidden>
-              <label for="trip-email">Tu correo</label>
-              <input id="trip-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="nombre@ejemplo.com" aria-describedby="trip-email-error" />
-              <small class="trip-error" id="trip-email-error" hidden>Ingresá un correo válido.</small>
-            </div>
-            <div class="trip-field" data-phone-field hidden>
-              <label for="trip-phone">Tu celular</label>
-              <input id="trip-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="50" placeholder="099 123 456" aria-describedby="trip-phone-error" />
-              <small class="trip-error" id="trip-phone-error" hidden>Ingresá un celular válido.</small>
-            </div>
-          </div>
-          <small class="trip-error" data-contact-error role="alert" hidden>Dejanos un correo o celular para enviarte el precio.</small>
-          <label class="trip-check" for="trip-email-opt-in"><input id="trip-email-opt-in" type="checkbox" /> Quiero recibir la cotización por mail</label>
-        </div>
-        <div class="trip-form-footer">
-          <button class="button" type="submit">Cotizar viaje</button>
-        </div>
-      </form>
-
-      <div class="trip-result" data-trip-result hidden>
-        <h3 tabindex="-1" data-trip-result-title>Precio y recorrido</h3>
-        <p class="trip-email-result" data-email-result role="status" aria-live="polite" hidden></p>
-        <div class="trip-fuel-result" data-fuel-result role="status" aria-live="polite"></div>
-        <section class="trip-route-map" data-route-map hidden aria-label="Enlace al mapa del recorrido">
-          <h4>Tu ruta en Google Maps</h4>
-          <a data-route-map-link class="button" target="_blank" rel="noopener noreferrer">Abrir recorrido en Google Maps</a>
-          <p data-route-map-note>Google Maps abre el recorrido en otra pestaña.</p>
-        </section>
-        <div data-trip-message hidden>
-          <p>Revisá los datos y consultá disponibilidad por WhatsApp. La cotización es válida por 14 días; confirmamos los detalles al coordinar.</p>
-          <textarea data-trip-summary readonly aria-label="Datos de la consulta"></textarea>
-          <p class="trip-copy-status" data-copy-status role="status" aria-live="polite"></p>
-        </div>
-        <div class="trip-result-actions">
-          <button class="button button-light" type="button" data-trip-edit>Cambiar datos y volver a cotizar</button>
-          <a class="button button-light" data-quote-view hidden>Ver cotización completa</a>
-          <button class="button" type="button" data-trip-copy>Copiar consulta</button>
-          <a class="button trip-quote-whatsapp" data-trip-whatsapp href="#" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0 11.9 11.9 0 0 0 1.8 17.9L0 24l6.3-1.7A12 12 0 0 0 12 23.8h.1A11.9 11.9 0 0 0 24 11.9a11.8 11.8 0 0 0-3.5-8.4ZM12.1 21.8a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4A9.9 9.9 0 1 1 12.1 21.8Zm5.5-7.4c-.3-.1-1.7-.8-2-1-.3-.1-.5-.1-.7.2-.2.3-.8 1-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5L9.5 7c-.2-.5-.4-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.7 1.1 2.9.1.2 2 3.1 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3Z"/></svg>
-            <span>Escribinos por WhatsApp</span>
-          </a>
-        </div>
-      </div>
-    </dialog>
   </body>
 </html>

@@ -36,7 +36,7 @@ a { color: inherit; text-underline-offset: 0.22em; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 15px; border: 0; border-radius: 15px; background: var(--action); color: white; font-weight: 800; text-decoration: none; box-shadow: 0 8px 18px rgba(39,102,75,.16); transition: background .2s ease, transform .2s ease, box-shadow .2s ease; }
 .button:hover { background: #1f553e; transform: translateY(-2px); box-shadow: 0 12px 22px rgba(39,102,75,.19); }
 .button:active { transform: translateY(0); }
-.button[data-whatsapp]::after, .button[data-trip-open]::after, .text-action[data-whatsapp]::after, .text-action[data-trip-open]::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 1px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
+.button[data-whatsapp]::after, .button[href="/cotizador"]::after, .text-action[data-whatsapp]::after, .text-action[href="/cotizador"]::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 1px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); }
 .button-small { padding: 12px 20px; font-size: 14px; white-space: nowrap; }
 .button-large { padding: 17px 24px; font-size: 16px; }
 .button-light { background: var(--mint); color: var(--ink); padding: 16px 23px; box-shadow: none; }
@@ -110,15 +110,15 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
 .journey-card:focus-within { box-shadow: 0 18px 36px rgba(36,58,49,.14); }
 .journey-card:focus-within::before { opacity: 1; }
 .journey-card .text-action { transition: color .5s ease; }
-.journey-card .text-action[data-trip-open]::after { transition: transform .5s ease; }
+.journey-card .text-action[href="/cotizador"]::after { transition: transform .5s ease; }
 .journey-card:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(36,58,49,.14); }
 .journey-card:hover::before { opacity: 1; }
-.journey-card:hover .text-action[data-trip-open]::after { transform: translateX(4px) rotate(45deg); }
+.journey-card:hover .text-action[href="/cotizador"]::after { transform: translateX(4px) rotate(45deg); }
 .journey-content h3 { margin-bottom: 9px; font-size: 32px; }
 .journey-content p { max-width: 500px; margin-bottom: 20px; }
 .journey-detail-link { display: block; width: fit-content; margin-top: 16px; color: var(--action); font-size: 15px; font-weight: 800; text-decoration: underline; }
 .text-action { padding: 0 0 4px; border: 0; border-bottom: 2px solid currentColor; background: transparent; color: var(--action); font-weight: 800; }
-.text-action[data-whatsapp]::after, .text-action[data-trip-open]::after { margin-left: 12px; }
+.text-action[data-whatsapp]::after, .text-action[href="/cotizador"]::after { margin-left: 12px; }
 .text-action:hover { color: var(--ink); }
 
 .vehicle-section { background: #eff5f0; padding-block: 105px; }
@@ -238,11 +238,6 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
 
 .trip-dialog { width: min(100% - 24px, 760px); max-height: min(92dvh, 900px); padding: 0; overflow: auto; border: 0; border-radius: 22px; background: white; color: var(--ink); box-shadow: 0 24px 70px rgba(20, 50, 35, .28); }
 .trip-dialog:has(.flatpickr-calendar.open) { overflow: visible; }
-.trip-dialog::backdrop { background: rgba(15, 35, 25, .62); }
-.trip-dialog[open]::backdrop { animation: trip-backdrop-in .32s ease-out both; }
-.trip-dialog.is-closing::backdrop { animation: trip-backdrop-out .23s ease-in both; }
-@keyframes trip-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes trip-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
 .trip-dialog [hidden] { display: none; }
 .trip-dialog-head { position: relative; padding: 34px 76px 27px 38px; background: var(--mist); }
 .trip-dialog-head h2 { margin-bottom: 8px; font-size: 38px; }
@@ -325,13 +320,9 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
 .trip-location-recovery { margin-top: 22px; padding: 18px 20px; border: 1px solid #d7b9a3; border-radius: 14px; background: #fff8f3; }
 .trip-location-recovery h3 { margin: 0 0 6px; font: 700 21px/1.25 var(--display); }
 .trip-location-recovery p { margin: 0; color: #614b3d; font-size: 14px; line-height: 1.45; }
-.trip-pin-button { display: block; margin-top: 8px; padding: 0; border: 0; background: none; color: var(--action); font: 800 13px/1.4 var(--body); text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.trip-pin-button[hidden], .trip-location-recovery[hidden], .trip-pin-map-panel[hidden], .trip-contact-intro[hidden], .trip-contact-fields > [hidden], .trip-email-option > .trip-error[hidden] { display: none; }
-.trip-pin-map-panel { margin-top: 15px; }
-.trip-pin-map { width: 100%; height: clamp(260px, 40vw, 380px); margin-top: 10px; border: 1px solid #a9c7b5; border-radius: 12px; background: var(--mist); }
-.trip-pin-map-panel [data-pin-status] { margin-top: 8px; }
-.trip-pin-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
-.trip-pin-actions .button { min-height: 44px; }
+.trip-location-issue { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e7d2c4; }
+.trip-location-issue[hidden] { display: none; }
+.trip-location-recovery[hidden], .trip-contact-intro[hidden], .trip-contact-fields > [hidden], .trip-email-option > .trip-error[hidden] { display: none; }
 .trip-email-result { padding: 11px 14px; border-radius: 11px; background: var(--mist); color: var(--action); font-size: 13px !important; font-weight: 800; }
 .trip-email-result.is-error { background: #fff0e9; color: #8d3b29; }
 .trip-fuel-result { margin: 15px 0 22px; font-size: 14px; }
@@ -499,7 +490,6 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
   .trip-result h3 { font-size: 22px; }
   .trip-form-grid { grid-template-columns: 1fr; gap: 19px; }
   .trip-contact-fields { grid-template-columns: 1fr; }
-  .trip-pin-actions { display: grid; }
   .trip-form-footer { display: block; margin-top: 24px; padding-top: 16px; }
   .trip-form-footer .button { width: 100%; }
   .trip-quote { gap: 19px; }
@@ -522,7 +512,6 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
   .hero-step-item { transition-duration: .24s, .2s; transition-delay: .18s, .18s; }
   .hero-step-item.is-entering { transform: translateY(-8px); }
   .hero-step-item.is-leaving { transform: translateY(8px); transition: transform .16s ease-in, opacity .12s ease-in .04s; }
-  .trip-dialog[open]::backdrop, .trip-dialog.is-closing::backdrop { animation-duration: .15s; }
   html { scroll-behavior: auto; }
   .button { transition: none; }
   .menu-icon span { transition: none; }
@@ -530,8 +519,8 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
   .journey-card { transition: background-color .2s ease, box-shadow .2s ease; }
   .journey-card::before { transition: opacity .2s ease; }
   .journey-card:hover { transform: none; }
-  .journey-card .text-action[data-trip-open]::after { transition: none; }
-  .journey-card:hover .text-action[data-trip-open]::after { transform: rotate(45deg); }
+  .journey-card .text-action[href="/cotizador"]::after { transition: none; }
+  .journey-card:hover .text-action[href="/cotizador"]::after { transform: rotate(45deg); }
   .process .steps li.is-motion-ready, .coverage-section.is-motion-ready.is-in-view .coverage-inner h2, .coverage-section.is-motion-ready.is-in-view .coverage-inner p, .coverage-section.is-motion-ready.is-in-view .coverage-inner .button { opacity: 1; transform: none; clip-path: none; transition: none; animation: none; }
   .trip-loader-vehicle, .trip-loader-trail { transition: none; }
   .faq-grid details { transition-duration: .2s; }
@@ -548,4 +537,26 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
   .vehicle-section.is-motion-ready.is-in-view .vehicle-photo,
   .vehicle-section.is-motion-ready.is-in-view .vehicle-photo figcaption { animation-name: vehicle-part-enter-gentle; animation-duration: .66s; }
   .route-stage.is-complete .arrival-ring { animation: none; }
+}
+
+/* Cotizador como página independiente. */
+.cotizador-page { display: flex; min-height: 100vh; flex-direction: column; }
+.cotizador-site-header { padding: 18px 0; }
+.cotizador-site-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 72px; padding: 9px 19px; border-radius: 40px; background: white; box-shadow: 0 12px 34px rgba(36,58,49,.08); }
+.cotizador-back-link { color: var(--action); font-size: 14px; font-weight: 800; text-decoration: none; }
+.cotizador-back-link:hover { text-decoration: underline; }
+.cotizador-main { flex: 1; padding: 18px 0 70px; }
+.trip-page { width: min(calc(100% - 40px), 860px); max-height: none; margin: 0 auto; overflow: visible; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(36,58,49,.09); }
+.trip-page .trip-dialog-head { padding-right: 38px; border-radius: 21px 21px 0 0; }
+.trip-page .trip-dialog-head h1 { margin: 0 0 8px; font: 700 38px/1.15 var(--display); }
+.cotizador-footer { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0 28px; border-top: 1px solid var(--line); color: #506c5d; font-size: 13px; }
+.cotizador-footer a { color: var(--action); font-weight: 800; }
+@media (max-width: 600px) {
+  .cotizador-site-header { padding: 10px 0; }
+  .cotizador-site-header-inner { min-height: 62px; }
+  .cotizador-main { padding: 12px 0 45px; }
+  .trip-page { width: calc(100% - 20px); max-width: calc(100% - 20px); max-height: none; }
+  .trip-page .trip-dialog-head { padding: 23px 20px 18px; border-radius: 17px 17px 0 0; }
+  .trip-page .trip-dialog-head h1 { font-size: 27px; }
+  .cotizador-footer { flex-wrap: wrap; }
 }

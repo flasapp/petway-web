@@ -1,5 +1,7 @@
 const whatsappNumber = document.body.dataset.whatsappNumber;
 
+if (window.location.hash === '#cotizar') window.location.replace('/cotizador');
+
 document.querySelectorAll('[data-whatsapp]').forEach((button) => {
   button.addEventListener('click', () => {
     window.open(`https://wa.me/${whatsappNumber}`, '_blank', 'noopener,noreferrer');

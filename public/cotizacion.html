@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="cotizacion.css?v=20261208c" />
-  <script src="cotizacion.js?v=20261220a" defer></script>
+  <link rel="stylesheet" href="cotizacion.css?v=20261221d" />
+  <script src="cotizacion.js?v=20261221d" defer></script>
 </head>
-<body data-backend-api-url="__BACKEND_API_URL__" data-turnstile-site-key="__TURNSTILE_SITE_KEY__" data-whatsapp-number="__WHATSAPP_NUMBER__" data-maps-browser-api-key="__MAPS_BROWSER_API_KEY__">
+<body data-backend-api-url="__BACKEND_API_URL__" data-turnstile-site-key="__TURNSTILE_SITE_KEY__" data-whatsapp-number="__WHATSAPP_NUMBER__">
   <a class="skip-link" href="#contenido">Ir al contenido</a>
   <header class="header">
     <div class="shell header-inner">
@@ -67,6 +67,10 @@
             <div id="return-row" hidden><span>Destino final de vuelta</span><strong id="return-text"></strong></div>
             <div id="wait-row" hidden><span>Espera</span><strong id="wait-text"></strong></div>
           </div>
+          <section id="route-map" class="route-map" aria-labelledby="route-map-title" hidden>
+            <h3 id="route-map-title">Recorrido en el mapa</h3>
+            <iframe id="route-map-frame" title="Mapa de Google Maps con el recorrido completo" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </section>
           <a id="map-link" class="map-link" target="_blank" rel="noopener noreferrer" hidden>Ver recorrido en Google Maps <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         </div>
 
@@ -96,20 +100,13 @@
       <div class="edit-heading"><div><h2 id="edit-title" tabindex="-1">Ajustá tu viaje</h2><p>Al guardar intentamos ubicar los puntos y recalcular el precio.</p></div><button id="cancel-edit" type="button" class="text-button">Cancelar edición</button></div>
       <form id="edit-form">
         <div class="edit-grid">
-          <div class="field place-field"><label for="edit-origin">Dirección de origen</label><input id="edit-origin" type="text" autocomplete="off" required /><div class="suggestions" hidden></div><button type="button" class="pin-select" data-edit-pin="origin">Marcar en el mapa</button></div>
-          <div class="field place-field"><label for="edit-destination">Dirección de destino</label><input id="edit-destination" type="text" autocomplete="off" required /><div class="suggestions" hidden></div><button type="button" class="pin-select" data-edit-pin="destination">Marcar en el mapa</button></div>
+          <div class="field place-field"><label for="edit-origin">Dirección de origen</label><input id="edit-origin" type="text" autocomplete="off" required /><div class="suggestions" hidden></div></div>
+          <div class="field place-field"><label for="edit-destination">Dirección de destino</label><input id="edit-destination" type="text" autocomplete="off" required /><div class="suggestions" hidden></div></div>
           <div class="field"><label for="edit-date">Fecha de salida</label><input id="edit-date" type="date" required /></div>
           <div class="field"><label for="edit-time">Hora de salida</label><select id="edit-time" required></select></div>
           <fieldset class="field trip-type"><legend>Tipo de viaje</legend><label><input type="radio" name="round-trip" value="no" checked /> Solo ida</label><label><input type="radio" name="round-trip" value="yes" /> Ida y vuelta</label></fieldset>
           <div class="field" id="edit-wait-field" hidden><label for="edit-wait">Minutos extra de espera</label><input id="edit-wait" type="number" min="0" max="1380" step="30" value="0" /><small>La primera hora está incluida.</small></div>
-          <div class="field place-field" id="edit-return-field" hidden><label for="edit-return">Destino final de la vuelta</label><input id="edit-return" type="text" autocomplete="off" placeholder="Dejá vacío si volvés al origen" /><div class="suggestions" hidden></div><button type="button" class="pin-select" data-edit-pin="return">Marcar en el mapa</button></div>
-        </div>
-        <div id="edit-pin-panel" hidden>
-          <p id="edit-pin-help">Tocá el mapa para marcar el punto.</p>
-          <div id="edit-pin-map" role="application" aria-label="Mapa para marcar un punto del viaje"></div>
-          <p id="edit-pin-status" role="status" aria-live="polite"></p>
-          <button type="button" class="button primary" id="edit-pin-use" disabled>Usar este punto</button>
-          <button type="button" class="button secondary" id="edit-pin-close">Cerrar mapa</button>
+          <div class="field place-field" id="edit-return-field" hidden><label for="edit-return">Destino final de la vuelta</label><input id="edit-return" type="text" autocomplete="off" placeholder="Dejá vacío si volvés al origen" /><div class="suggestions" hidden></div></div>
         </div>
         <div id="edit-contact" hidden>
           <p>Si el precio queda pendiente, dejanos un correo o celular para avisarte cuando lo confirmemos.</p>
