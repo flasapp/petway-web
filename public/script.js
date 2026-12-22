@@ -177,10 +177,6 @@ function startSectionMotion() {
       sectionObserver.unobserve(entry.target);
     }
   }, { threshold: .25, rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.process .steps li').forEach((step) => {
-    step.classList.add('is-motion-ready');
-    sectionObserver.observe(step);
-  });
   const coverageSection = document.querySelector('.coverage-section');
   if (coverageSection) {
     coverageSection.classList.add('is-motion-ready');

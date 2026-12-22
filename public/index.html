@@ -50,11 +50,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="vendor/flatpickr/flatpickr.min.css" />
-    <link rel="stylesheet" href="styles.css?v=20261221b" />
-    <script src="script.js?v=20261211g" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261222a" />
+    <script src="script.js?v=20261221h" defer></script>
     <script src="vendor/flatpickr/flatpickr.min.js" defer></script>
     <script src="vendor/flatpickr/es.js" defer></script>
     <script src="route-animation.js" defer></script>
+    <script src="process-animation.js?v=20261221f" defer></script>
   </head>
   <body data-whatsapp-number="__WHATSAPP_NUMBER__" data-enable-map="__ENABLE_MAP__" data-enable-message="__ENABLE_MESSAGE__">
     <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -155,10 +156,10 @@
         </div>
         <div class="journey-grid">
           <article class="journey-card journey-primary">
-            <div class="journey-content"><h3>Montevideo</h3><p>Cotizá traslados dentro de Montevideo.</p><a class="text-action" href="/cotizador">Cotizar viaje</a><a class="journey-detail-link" href="/traslados-de-mascotas-montevideo/">Conocer el servicio en Montevideo →</a></div>
+            <div class="journey-content"><h3>Montevideo</h3><p>Cotizá traslados dentro de Montevideo.</p><a class="button journey-quote-button" href="/cotizador">Cotizar viaje</a><a class="journey-detail-link" href="/traslados-de-mascotas-montevideo/">Conocer el servicio en Montevideo →</a></div>
           </article>
           <article class="journey-card journey-secondary">
-            <div class="journey-content"><h3>Interior</h3><p>Cotizá viajes entre Montevideo y el interior. Si podemos verificar la ruta y sus peajes, verás el precio en la web.</p><a class="text-action" href="/cotizador">Cotizar viaje</a><a class="journey-detail-link" href="/traslados-de-mascotas-interior/">Conocer los viajes al interior →</a></div>
+            <div class="journey-content"><h3>Interior</h3><p>Cotizá viajes entre Montevideo y el interior. Si podemos verificar la ruta y sus peajes, verás el precio en la web.</p><a class="button journey-quote-button" href="/cotizador">Cotizar viaje</a><a class="journey-detail-link" href="/traslados-de-mascotas-interior/">Conocer los viajes al interior →</a></div>
           </article>
         </div>
       </section>
@@ -169,8 +170,8 @@
             <h2 id="vehicle-title">Van con personas que <span>aman a los animales.</span></h2>
             <p>Queremos que viajen seguros y bien cuidados. Preparamos el espacio para cada mascota y podemos llevar hasta 2 perros y 2 gatos en un mismo viaje.</p>
             <div class="vehicle-lines">
-              <p><strong>Perros</strong><br />Los perros viajan seguros dentro de la cúpula, con ventilación.</p>
-              <p><strong>Gatos</strong><br />Cada gato viaja en su transportín, sujeto con el cinturón de seguridad en el asiento trasero de la camioneta.</p>
+              <p><strong>Perros</strong><br />Pueden viajar seguros dentro de la cúpula ventilada o en los asientos traseros con cinturón de seguridad, según el clima y las necesidades de cada perro. En viajes largos hacemos paradas para darles agua fresca y para que puedan hacer sus necesidades.</p>
+              <p><strong>Gatos</strong><br />Viajan en su transportín, sujeto con el cinturón de seguridad en el asiento trasero de la camioneta. 30 minutos antes del viaje rociamos el habitáculo y la manta que cubre el transportín con feromonas para brindarles mayor tranquilidad.</p>
             </div>
           </div>
           <div class="photo-collection" aria-label="Foto de la camioneta de PetWay">
@@ -183,15 +184,20 @@
       </section>
 
       <section class="section process wrap" id="proceso" aria-labelledby="process-title">
-        <div class="section-head centered">
-          <h2 id="process-title">Así coordinamos <span>tu viaje.</span></h2>
+        <div class="process-pin">
+          <div class="section-head centered">
+            <h2 id="process-title">Así coordinamos <span>tu viaje.</span></h2>
+          </div>
+          <div class="steps-scene">
+            <div class="process-paw-track" aria-hidden="true"></div>
+            <ol class="steps">
+              <li><span class="step-number">1</span><h3>Cotizás en la web</h3><p>Elegís el recorrido y el horario. Te mostramos el precio estimado si podemos calcular la ruta.</p></li>
+              <li><span class="step-number">2</span><h3>Consultás disponibilidad</h3><p>Nos escribís por WhatsApp con la cotización para revisar los detalles del traslado.</p></li>
+              <li><span class="step-number">3</span><h3>Coordinamos el viaje</h3><p>Confirmamos disponibilidad y precio antes de acordar el traslado.</p></li>
+            </ol>
+          </div>
+          <p class="draft-note">Cotizar no reserva el viaje ni confirma disponibilidad.</p>
         </div>
-        <ol class="steps">
-          <li><span class="step-number">1</span><h3>Cotizás en la web</h3><p>Elegís el recorrido y el horario. Te mostramos el precio estimado si podemos calcular la ruta.</p></li>
-          <li><span class="step-number">2</span><h3>Consultás disponibilidad</h3><p>Nos escribís por WhatsApp con la cotización para revisar los detalles del traslado.</p></li>
-          <li><span class="step-number">3</span><h3>Coordinamos el viaje</h3><p>Confirmamos disponibilidad y precio antes de acordar el traslado.</p></li>
-        </ol>
-        <p class="draft-note">Cotizar no reserva el viaje ni confirma disponibilidad.</p>
       </section>
 
       <section class="coverage-section" aria-labelledby="coverage-title">
@@ -210,7 +216,7 @@
         <div class="faq-grid">
           <details><summary>¿Cómo cotizo un traslado de mascotas?<span class="plus-icon" aria-hidden="true"></span></summary><p>Elegí el origen, el destino, la fecha, la hora y si el viaje es de ida y vuelta. Si podemos calcular la ruta, verás un precio estimado. La cotización es válida por 14 días desde que la hacés. Después consultanos disponibilidad por WhatsApp. Cotizar no reserva el viaje.</p></details>
           <details><summary>¿Cuántas mascotas pueden viajar?<span class="plus-icon" aria-hidden="true"></span></summary><p>Podemos llevar hasta 2 perros y 2 gatos en un mismo viaje. Cuando coordinemos por WhatsApp, contanos cuántos viajan para preparar el espacio de cada uno.</p></details>
-          <details><summary>¿Cómo viajan los perros y los gatos?<span class="plus-icon" aria-hidden="true"></span></summary><p>Los perros viajan seguros dentro de la cúpula con ventilación. Cada gato viaja en su propio transportín, sujeto con el cinturón de seguridad en el asiento trasero.</p></details>
+          <details><summary>¿Cómo viajan los perros y los gatos?<span class="plus-icon" aria-hidden="true"></span></summary><p>Según el clima y las necesidades de cada perro, pueden viajar en la cúpula ventilada o en los asientos traseros con cinturón de seguridad. En viajes largos hacemos paradas para darles agua y para que hagan sus necesidades. Los gatos viajan en su transportín, sujeto con el cinturón de seguridad en el asiento trasero. 30 minutos antes del viaje rociamos el habitáculo y la manta que cubre el transportín con feromonas.</p></details>
           <details><summary>¿A dónde pueden viajar?<span class="plus-icon" aria-hidden="true"></span></summary><p>Hacemos traslados dentro de Montevideo y viajes entre Montevideo y el interior de Uruguay. Podés cotizar ambos en la web. Si no podemos verificar la ruta o los peajes, revisamos el precio de forma manual.</p></details>
           <details><summary>¿Qué métodos de pago aceptan?<span class="plus-icon" aria-hidden="true"></span></summary><p>Aceptamos transferencia bancaria y Mercado Pago. Al coordinar el viaje, te indicamos cómo pagar con el medio que elijas.</p></details>
           <details><summary>¿La cantidad de mascotas cambia el precio?<span class="plus-icon" aria-hidden="true"></span></summary><p>No. Dentro del cupo de hasta 2 perros y 2 gatos, la cantidad no cambia el precio. Cotizá el recorrido en la web y consultanos disponibilidad por WhatsApp.</p></details>
