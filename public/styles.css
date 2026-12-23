@@ -312,6 +312,8 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
 .trip-result { padding: 30px 38px 36px; }
 .trip-result h3 { margin-bottom: 9px; font-size: 28px; }
 .trip-result p { max-width: 530px; margin-bottom: 18px; font-size: 15px; }
+.trip-result .trip-confirmation-note { max-width: none; margin: 0 0 18px; padding: 14px 17px; border-radius: 12px; background: #fff1e9; color: #614b3d; line-height: 1.5; }
+.trip-confirmation-note strong { color: var(--ink); }
 .trip-result textarea { display: block; width: 100%; min-height: 205px; padding: 17px; resize: vertical; border: 1px solid #a9c7b5; border-radius: 12px; background: var(--paper); color: var(--ink); font: 600 14px/1.6 var(--body); }
 .trip-result .trip-copy-status { min-height: 19px; margin: 7px 0 0; color: var(--action); font-size: 13px; font-weight: 800; }
 .trip-result-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
@@ -323,13 +325,11 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
 .trip-google-attribution { display: block; width: 120px; max-width: 100%; margin: 7px 8px 2px auto; }
 .trip-check { display: flex !important; align-items: center; gap: 9px; cursor: pointer; }
 .trip-email-option { margin-top: 24px; }
-.trip-email-option > .trip-check { width: fit-content; margin: 14px 0 0; font-size: 15px; font-weight: 800; }
-.trip-email-option > .trip-check input { width: 19px; height: 19px; margin: 0; accent-color: var(--action); flex: none; }
 .trip-contact-intro { margin-bottom: 16px; }
 .trip-contact-intro h3 { margin: 0 0 5px; font: 700 21px/1.25 var(--display); }
 .trip-contact-intro p { margin: 0; color: #456455; font-size: 14px; }
 .trip-contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.trip-contact-fields:has([data-phone-field][hidden]) { grid-template-columns: minmax(0, 420px); }
+.trip-contact-fields:has([data-phone-field][hidden]) { grid-template-columns: minmax(0, 1fr); }
 .trip-email-option > .trip-error { display: block; margin-top: 9px; color: #9b352d; font-size: 13px; font-weight: 800; }
 .trip-location-recovery { margin-top: 22px; padding: 18px 20px; border: 1px solid #d7b9a3; border-radius: 14px; background: #fff8f3; }
 .trip-location-recovery h3 { margin: 0 0 6px; font: 700 21px/1.25 var(--display); }
@@ -370,9 +370,11 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
 .trip-quote-includes ul { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; padding: 0; list-style: none; }
 .trip-quote-includes li { position: relative; padding-left: 19px; color: var(--ink); font-size: 14px; font-weight: 800; }
 .trip-quote-includes li::before { content: ""; position: absolute; top: 7px; left: 1px; width: 9px; height: 5px; border-bottom: 2px solid var(--action); border-left: 2px solid var(--action); transform: rotate(-45deg); }
-.trip-route-map { margin: 0 0 20px; }
+.trip-route-map { min-width: 0; }
 .trip-route-map h4 { margin: 0 0 10px; font: 700 20px/1.2 var(--display); }
-.trip-route-map .button { display: inline-flex; align-items: center; min-height: 44px; }
+.trip-route-map iframe { display: block; width: 100%; height: 320px; border: 0; border-radius: 12px; background: var(--mist); }
+.trip-route-map .button { display: inline-flex; align-items: center; min-height: 44px; margin-top: 13px; }
+.trip-route-map .button[hidden], .trip-route-map [data-route-map-note][hidden] { display: none; }
 .trip-result .trip-route-map p { max-width: none; margin: 8px 0 0; color: #456455; font-size: 12px; font-weight: 700; }
 .trip-loader-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 .trip-loader-heading strong { color: var(--ink); font-family: var(--display); font-size: 19px; line-height: 1.2; }
@@ -514,6 +516,8 @@ html.is-nav-bypassing-route .route-feature.is-scroll-ready .route-pin { position
   .trip-quote-route h4 { font-size: 19px; }
   .trip-quote-stops span { font-size: 11px; font-weight: 700; }
   .trip-quote-stops strong { font-size: 13px; font-weight: 600; }
+  .trip-route-map h4 { font-size: 19px; }
+  .trip-route-map iframe { height: 260px; }
   .trip-quote-includes h4 { font-size: 17px; }
   .trip-quote-includes ul { display: grid; gap: 7px; }
   .trip-loader-heading { align-items: flex-start; flex-direction: column; gap: 3px; }

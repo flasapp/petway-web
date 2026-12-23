@@ -15,8 +15,6 @@ if (tripPage) {
   const returnOther = form.querySelector('#trip-return-other');
   const returnField = form.querySelector('[data-return-field]');
   const returnInput = form.querySelector('#trip-return');
-  const emailOptIn = form.querySelector('#trip-email-opt-in');
-  const emailField = form.querySelector('[data-email-field]');
   const emailInput = form.querySelector('#trip-email');
   const phoneField = form.querySelector('[data-phone-field]');
   const phoneInput = form.querySelector('#trip-phone');
@@ -30,6 +28,7 @@ if (tripPage) {
   const result = tripPage.querySelector('[data-trip-result]');
   const resultTitle = tripPage.querySelector('[data-trip-result-title]');
   const emailResult = tripPage.querySelector('[data-email-result]');
+  const confirmationNote = tripPage.querySelector('[data-confirmation-note]');
   const messagePreview = tripPage.querySelector('[data-trip-message]');
   const summary = tripPage.querySelector('[data-trip-summary]');
   const copyStatus = tripPage.querySelector('[data-copy-status]');
@@ -39,6 +38,7 @@ if (tripPage) {
   const editTripButton = tripPage.querySelector('[data-trip-edit]');
   const fuelResult = tripPage.querySelector('[data-fuel-result]');
   const routeMap = tripPage.querySelector('[data-route-map]');
+  const routeMapFrame = routeMap.querySelector('[data-route-map-frame]');
   const routeMapLink = routeMap.querySelector('[data-route-map-link]');
   const routeMapNote = routeMap.querySelector('[data-route-map-note]');
   const humanStatus = form.querySelector('[data-human-status]');
@@ -429,6 +429,7 @@ if (tripPage) {
     }
     route.append(stops);
     quote.append(route);
+    quote.append(routeMap);
 
     const includes = document.createElement('section');
     includes.className = 'trip-quote-includes';
@@ -451,11 +452,24 @@ if (tripPage) {
   }
 
   function showRouteMap(data) {
-    if (!enableMap || !data.mapUrl) return;
-    routeMapLink.href = data.mapUrl;
-    routeMapNote.textContent = data.roundTrip
-      ? 'Google Maps abre el recorrido de ida y vuelta en otra pestaña.'
-      : 'Google Maps abre el recorrido entre las direcciones indicadas en otra pestaña.';
+    const start = origin.value.trim();
+    const destinationAddress = destination.value.trim();
+    if (!start || !destinationAddress) return;
+    const end = data.roundTrip
+      ? `${destinationAddress} to:${returnOther.checked ? returnInput.value.trim() : start}`
+      : destinationAddress;
+    const params = new URLSearchParams({ f: 'd', source: 's_d', saddr: start,
+      daddr: end, dirflg: 'd', hl: 'es', gl: 'uy', output: 'embed' });
+    routeMapFrame.src = `https://maps.google.com/maps?${params}`;
+    const hasMapLink = enableMap && Boolean(data.mapUrl);
+    routeMapLink.hidden = !hasMapLink;
+    routeMapNote.hidden = !hasMapLink;
+    if (hasMapLink) {
+      routeMapLink.href = data.mapUrl;
+      routeMapNote.textContent = data.roundTrip
+        ? 'Google Maps abre el recorrido de ida y vuelta en otra pestaña.'
+        : 'Google Maps abre el recorrido entre las direcciones indicadas en otra pestaña.';
+    } else routeMapLink.removeAttribute('href');
     routeMap.hidden = false;
   }
 
@@ -481,9 +495,7 @@ if (tripPage) {
 
   function syncContactFields() {
     contactIntro.hidden = !manualContactRequired;
-    emailField.hidden = !manualContactRequired && !emailOptIn.checked;
     phoneField.hidden = !manualContactRequired;
-    emailInput.required = emailOptIn.checked;
     quoteButton.textContent = manualContactRequired ? 'Enviar consulta' : quoteButtonLabel;
     if (!manualContactRequired) contactError.hidden = true;
   }
@@ -556,11 +568,9 @@ if (tripPage) {
     returnField.hidden = true;
     returnOther.checked = false;
     returnInput.required = false;
-    emailField.hidden = true;
     phoneField.hidden = true;
     contactIntro.hidden = true;
     contactError.hidden = true;
-    emailInput.required = false;
     clearLocationFeedback();
     previewCache = null;
     pendingReviewKey = null;
@@ -568,10 +578,11 @@ if (tripPage) {
     draftIdempotencyKey = crypto.randomUUID();
     registeredQuoteCode = null;
     registeredQuotePending = false;
-    editTripButton.textContent = 'Cambiar datos y volver a cotizar';
+    editTripButton.textContent = 'Volver a cotizar';
     emailResult.hidden = true;
     emailResult.textContent = '';
     emailResult.classList.remove('is-error');
+    confirmationNote.hidden = true;
     form.hidden = false;
     result.hidden = true;
     setResultHeading(false);
@@ -582,6 +593,7 @@ if (tripPage) {
     quoteViewLink.hidden = true;
     setWaitingToQuote(false);
     routeMap.hidden = true;
+    routeMapFrame.removeAttribute('src');
     routeMapLink.removeAttribute('href');
     if (needsHumanCheck()) requireHumanCheck();
     else {
@@ -620,13 +632,6 @@ if (tripPage) {
     showInputError(returnInput, false);
   });
 
-  emailOptIn.addEventListener('change', () => {
-    syncContactFields();
-    if (!emailOptIn.checked && !manualContactRequired) {
-      emailInput.value = '';
-      showInputError(emailInput, false);
-    } else emailInput.focus();
-  });
   emailInput.addEventListener('input', () => { showInputError(emailInput, false); contactError.hidden = true; });
   phoneInput.addEventListener('input', () => { showInputError(phoneInput, false); contactError.hidden = true; });
   waitInput.addEventListener('input', invalidatePreview);
@@ -658,7 +663,7 @@ if (tripPage) {
     showInputError(returnInput, invalidReturn);
     if (invalidReturn && !firstInvalid) firstInvalid = returnInput;
     const requestedEmail = emailInput.value.trim();
-    const invalidEmail = (emailOptIn.checked || requestedEmail) && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(requestedEmail) || !emailInput.checkValidity());
+    const invalidEmail = Boolean(requestedEmail) && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(requestedEmail) || !emailInput.checkValidity());
     showInputError(emailInput, invalidEmail);
     if (invalidEmail && !firstInvalid) firstInvalid = emailInput;
     const requestedPhone = phoneInput.value.trim();
@@ -740,7 +745,7 @@ if (tripPage) {
       }
       contactError.hidden = Boolean(requestedEmail || requestedPhone);
       if (!requestedEmail && !requestedPhone) {
-        (emailField.hidden ? phoneInput : emailInput).focus();
+        emailInput.focus();
         return;
       }
     }
@@ -748,7 +753,7 @@ if (tripPage) {
       ...routeBody,
       contactEmail: requestedEmail || undefined,
       contactPhone: requestedPhone || undefined,
-      quoteEmail: emailOptIn.checked ? requestedEmail : undefined,
+      quoteEmail: requestedEmail || undefined,
       simulationToken: preview.simulationToken || undefined,
       idempotencyKey: draftIdempotencyKey,
     };
@@ -778,10 +783,12 @@ if (tripPage) {
     };
     fuelResult.replaceChildren();
     routeMap.hidden = true;
+    routeMapFrame.removeAttribute('src');
     routeMapLink.removeAttribute('href');
     updateSummary();
     setQuoteActionsPending(false);
     copyStatus.textContent = '';
+    confirmationNote.hidden = true;
     form.hidden = true;
     result.hidden = false;
     setResultHeading(true);
@@ -813,9 +820,9 @@ if (tripPage) {
       registeredQuotePending = quote.pricing_method === 'pending';
       editTripButton.textContent = registeredQuotePending ? 'Corregir esta cotización' : 'Cambiar datos y volver a cotizar';
       draftIdempotencyKey = crypto.randomUUID();
-      emailResult.hidden = !emailOptIn.checked;
-      emailResult.classList.toggle('is-error', emailOptIn.checked && !quote.email_sent);
-      emailResult.textContent = !emailOptIn.checked ? '' : quote.email_sent
+      emailResult.hidden = !requestedEmail;
+      emailResult.classList.toggle('is-error', Boolean(requestedEmail) && !quote.email_sent);
+      emailResult.textContent = !requestedEmail ? '' : quote.email_sent
         ? `Te enviamos la cotización a ${requestedEmail}.`
         : 'La cotización quedó creada, pero no pudimos enviar el mail. Podés abrirla desde el enlace de abajo.';
       quoteViewLink.href = `/cotizacion.html?codigo=${encodeURIComponent(quote.code)}`;
@@ -827,6 +834,7 @@ if (tripPage) {
         showFuel(estimate, selectedDeparture);
         updateSummary(estimate.sale?.priceUYU, estimate.followerPriceUYU, estimate.sale ? quote.valid_until : null);
         resultTitle.textContent = correctionRequired ? 'Revisá el horario' : estimate.sale ? 'Precio y recorrido' : 'Consulta registrada';
+        confirmationNote.hidden = correctionRequired;
         if (correctionRequired) {
           const note = document.createElement('p');
           note.textContent = quote.pricing_note;
