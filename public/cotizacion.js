@@ -63,6 +63,9 @@ function render(data) {
   document.querySelector('#wait-row').hidden = !roundTrip;
   const validity = document.querySelector('#validity');
   validity.textContent = data.valid_until ? `Válida hasta el ${shortDate.format(new Date(data.valid_until))}. Sujeta a disponibilidad.` : 'Sujeta a disponibilidad.';
+  const updated = document.querySelector('#quote-updated');
+  updated.hidden = !data.changed;
+  if (data.changed) updated.textContent = `Cotización actualizada el ${dateTime.format(new Date(data.revision))}. Revisá el precio vigente antes de coordinar.`;
   const state = document.querySelector('#quote-state');
   state.textContent = expired ? 'Plazo vencido' : priced ? 'Lista para consultar' : 'Precio a confirmar';
   state.classList.toggle('expired', Boolean(expired));
